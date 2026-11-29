@@ -4,7 +4,7 @@
 
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Course project](https://img.shields.io/badge/CS6140-course%20project-lightgrey)
-![Status](https://img.shields.io/badge/status-250k%20results-yellowgreen)
+![Status](https://img.shields.io/badge/status-final%20report%20in%20review-yellow)
 
 A final project for CS6140 Machine Learning (Fall 2026, Northeastern University — Silicon Valley Campus, Prof. Mohammadhossein Toutiaee), built by a team of three graduate students.
 
@@ -84,22 +84,32 @@ python analysis/eda.py               # EDA charts -> results/eda/
 python analysis/material_tfidf.py    # Task A
 python analysis/rating.py            # Task B (about 21 minutes on a laptop CPU)
 python analysis/review_sentiment.py  # Task C
+python analysis/task_c_charts.py     # Task C charts from the saved result files
+python analysis/ci_from_predictions.py  # 95% CIs, about 3-4 min; rewrites results/ci_summary.csv and results/material_per_class_f1.*
 ```
 
-Without `data/sample.parquet`, the scripts fall back to a 10k pilot file `data/meta_head.jsonl` (the first 10,000 metadata lines) with the same schema and split.
+Demo (calibrated linear SVM, macro-F1 0.643, accuracy 0.7976, see `results/demo_model.csv`). It needs `models/material_tfidf.joblib`, which `python analysis/material_tfidf.py` writes:
+
+```bash
+streamlit run app/app.py
+```
+
+PDF report (Windows, Edge or Chrome + quarto): `python report/build.py`
+
+Without `data/sample.parquet`, the scripts fall back to a 10k pilot file `data/meta_head.jsonl` (the first 10,000 metadata lines) with the same schema and split. This is for smoke tests only: `analysis/load_data.py` prints a warning, and none of the reported results come from it.
 
 ## Repository layout
 
 ```
 ├── AGENTS.md          # working rules: ownership, labels, leakage, evaluation
 ├── ai-prompts.md      # AI-assistant prompt log (course requirement)
-├── explore_sample.py  # home of the shared labeling rule
-├── analysis/          # load_data, eda, material_tfidf, material_bert, rating, review_sentiment
+├── analysis/          # load_data, eda, material_tfidf, material_bert, rating, review_sentiment (+ sentiment_lexicon),
+│                      # ci_from_predictions, task_c_charts, taskc_sst2_agreement
 ├── docs/              # feature plan, model notes, code style, method sources
 ├── app/               # Streamlit demo
-├── report/            # report sections and figures
+├── report/            # sections/, assets/, build.py (PDF build)
 ├── results/           # metric CSVs, run provenance, charts, error examples
-├── src/               # sample builder, labels and tests, shared evaluation
+├── src/               # sample builder, labels (the labeling rule), shared evaluation, test_*.py
 └── data/, models/     # local only, never committed
 ```
 
@@ -108,8 +118,9 @@ DistilBERT weights and its Colab notebook are attached to the [`yanglin-distilbe
 ## Status
 
 - ✅ Week 1 ([Issue #1](https://github.com/johnha912/amazon-clothing-material/issues/1)): 250k sample, pilot models, Related Work and Related Implementations drafted
-- 🚧 Week 2 ([Issue #2](https://github.com/johnha912/amazon-clothing-material/issues/2)): TF-IDF and rating rerun on 250k done; DistilBERT 250k run done (2026-11-25); 250k demo done
-- 🚧 Week 3 ([Issue #3](https://github.com/johnha912/amazon-clothing-material/issues/3)): Task C version 1 done; report sections for Task C next
+- ✅ Week 2 ([Issue #2](https://github.com/johnha912/amazon-clothing-material/issues/2)): TF-IDF and rating rerun on 250k done; DistilBERT 250k run done (2026-11-25); 250k demo done
+- ✅ Week 3 ([Issue #3](https://github.com/johnha912/amazon-clothing-material/issues/3)): Task C version 1 done, with the SST-2 agreement check
+- ✅ Week 4: final report (8-page body), calibrated SVM demo, bootstrap CIs, descriptive charts
 - 📝 Report (PDF, max 8 pages) and a 5 ± 1 minute recorded presentation with a demo, due **December 6, 2026, 11:55 PM EST**
 
 ## Team

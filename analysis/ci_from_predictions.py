@@ -36,10 +36,10 @@ N_RESAMPLES = 1000
 # Every remaining column of the file is one model's predictions.
 PREDICTION_FILES = [
     ("material_tfidf_predictions.csv", "parent_asin", "material", "macro_f1"),
-    # material_bert_predictions.csv is left out on purpose: it holds the 250k
-    # DistilBERT run, and its CIs already live in results/material_bert_ci.csv
-    # (made by `python analysis/material_bert.py --compare-only`). Adding it
-    # here would give one model two CIs.
+    # material_bert_predictions.csv is left out on purpose: it holds only
+    # DistilBERT's own test rows (18,318); its CIs come from
+    # `python analysis/material_bert.py --compare-only` (results/material_bert_ci.csv).
+    # Adding it here would give one model two CIs.
     ("rating_predictions.csv", "parent_asin", "average_rating", "rmse"),
     ("rating_predictions.csv", "parent_asin", "average_rating", "mae"),
     ("review_sentiment_predictions.csv", "parent_asin", "material_sentiment", "rmse"),
@@ -108,3 +108,38 @@ for filename, label_col, model, versus, metric in DIFFS:
 (pd.DataFrame(rows)
  .to_csv(RESULTS_DIR / "ci_summary.csv", index=False))
 print("saved results/ci_summary.csv")
+
+# %% R1: per-class F1 of three material models on the same test rows
+# Same saved predictions, scored through src/evaluate.material_per_class (no retraining).
+# Plotting-only imports sit here so the CI part above stays dependency-light.
+import plotly.graph_objects as go  # noqa: E402
+
+tfidf = pd.read_csv(RESULTS_DIR / "material_tfidf_predictions.csv")
+bert = pd.read_csv(RESULTS_DIR / "material_bert_predictions.csv")
+both = tfidf.merge(bert[["parent_asin", "material", "distilbert"]], on=["parent_asin", "material"],
+                   how="inner", validate="one_to_one")
+assert len(both) == len(tfidf) == len(bert), "the two prediction files must hold the same test rows"
+MODELS = {"tfidf_logreg": ("TF-IDF logistic regression", "#636EFA"),
+          "tfidf_svm": ("TF-IDF linear SVM", "#E69F00"),
+          "distilbert": ("DistilBERT (unweighted)", "#009E73")}  # blue / orange / green: colorblind-safe
+classes = sorted(both.material.unique())
+per_class = {m: evaluate.material_per_class(both.material, both[m], classes).set_index("material") for m in MODELS}
+support = per_class["distilbert"].support.astype(int).sort_values(ascending=False)
+f1_table = pd.DataFrame({m: per_class[m].f1 for m in MODELS}).loc[support.index].round(3).assign(support=support)
+print(f"\nR1 per-class F1 on {len(both):,} test rows (sorted by support):")
+print(f1_table.to_string())
+macro = {m: per_class[m].f1.mean() for m in MODELS}  # equals the macro-F1 in material_comparison.csv
+print("macro-F1 over these classes:", {m: round(v, 4) for m, v in macro.items()})
+
+fig = go.Figure([go.Bar(x=[f"{c}<br>n={support[c]:,}" for c in support.index], y=f1_table[m],
+                        name=label, marker_color=color) for m, (label, color) in MODELS.items()])
+fig.update_layout(template="plotly_white", barmode="group", font_size=18,
+                  title=dict(text="DistilBERT is best on 9 of 10 materials;<br>all models score lowest on spandex and metal",
+                             font_size=22, x=0.01),
+                  xaxis_title="Material class, most to least test rows (n = test rows)",
+                  yaxis=dict(title="F1 score (0-1, higher is better)", range=[0, 1]),
+                  legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0.01, font_size=16),
+                  margin=dict(t=150, l=70, r=30, b=70))
+fig.write_html(RESULTS_DIR / "material_per_class_f1.html", include_plotlyjs="cdn")
+fig.write_image(RESULTS_DIR / "material_per_class_f1.png", width=1100, height=600, scale=2)
+print("saved results/material_per_class_f1.html/.png")

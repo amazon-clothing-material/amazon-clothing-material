@@ -9,10 +9,8 @@ Run from the repo root:
 
 Trains TF-IDF + logistic regression and TF-IDF + linear SVM on
 `split == "train"` and reports macro-F1 on `split == "test"` through the
-shared evaluator `src/evaluate.py`. Confidence intervals are still
-pending: they will be computed from the saved test-set predictions once
-the shared bootstrap helper lands in `src/evaluate.py` (Rui Song's open
-Issue #2 task), so no retraining will be needed.
+shared evaluator `src/evaluate.py`. Confidence intervals come from the saved
+test-set predictions (`python analysis/ci_from_predictions.py`, no retraining).
 Predictions are merged back onto the test rows by `parent_asin` and the
 merge is asserted one-to-one before anything is scored, so a prediction
 can never be silently paired with the wrong row. Writes

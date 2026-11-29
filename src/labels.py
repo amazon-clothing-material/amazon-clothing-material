@@ -1,6 +1,6 @@
 """The labeling rule for the dominant material. This is the only place it lives (see AGENTS.md).
 
-dominant() is moved here unchanged from explore_sample.py.
+dominant() was moved here unchanged from the old explore_sample.py (deleted).
 """
 import re
 

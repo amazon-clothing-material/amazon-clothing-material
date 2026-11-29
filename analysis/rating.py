@@ -11,10 +11,9 @@ Run from the repo root:
 
 Trains a mean baseline, a random forest, and XGBoost on `split == "train"`,
 reports RMSE and MAE on `split == "test"` through the shared evaluator
-`src/evaluate.py`, and writes `results/rating.csv`. Confidence intervals
-are still pending: they will be computed from the saved test-set
-predictions once the shared bootstrap helper lands in `src/evaluate.py`
-(Rui Song's open Issue #2 task), so no retraining will be needed.
+`src/evaluate.py`, and writes `results/rating.csv`. Confidence intervals come
+from the saved test-set predictions (`python analysis/ci_from_predictions.py`,
+no retraining).
 Predictions are merged back onto the test rows by `parent_asin` and
 the merge is asserted one-to-one before anything is scored, and the per-row
 predictions are saved to `results/rating_predictions.csv`.

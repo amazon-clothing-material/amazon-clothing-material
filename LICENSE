@@ -1,0 +1,10 @@
+Copyright (c) 2026 Nguyen Ha, Yanglin Hu, Rui Song. All rights reserved.
+
+This repository is a course project for CS6140 Machine Learning (Fall 2026,
+Northeastern University). It is public so that the course staff can review and
+reproduce the work. No permission is granted to copy, modify, distribute or
+reuse the code, results or report, in whole or in part, without written
+permission from the authors.
+
+The Amazon Reviews 2023 data used here are not part of this repository and
+remain under their own terms (https://amazon-reviews-2023.github.io/).

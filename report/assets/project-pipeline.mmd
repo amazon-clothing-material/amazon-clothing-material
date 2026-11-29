@@ -4,7 +4,7 @@ flowchart LR
     end
 
     subgraph S1["Sample & labels"]
-        pilot["explore_sample.py · analysis/load_data.py<br/>10k pilot (meta_head.jsonl)<br/>superseded by the 250k run"]
+        pilot["analysis/load_data.py<br/>10k pilot (meta_head.jsonl)<br/>superseded by the 250k run"]
         labels["src/labels.py<br/>dominant() · %-string labels only"]
         makesample["src/make_sample.py<br/>sample by parent_asin hash · seed 42"]
         sample[("data/sample.parquet<br/>249,762 rows · 36.4% labeled<br/>split = train / test")]
