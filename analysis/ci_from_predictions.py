@@ -36,10 +36,10 @@ N_RESAMPLES = 1000
 # Every remaining column of the file is one model's predictions.
 PREDICTION_FILES = [
     ("material_tfidf_predictions.csv", "parent_asin", "material", "macro_f1"),
-    # material_bert_predictions.csv is left out on purpose: it holds the 250k
-    # DistilBERT run, and its CIs already live in results/material_bert_ci.csv
-    # (made by `python analysis/material_bert.py --compare-only`). Adding it
-    # here would give one model two CIs.
+    # material_bert_predictions.csv is left out on purpose: it holds only
+    # DistilBERT's own test rows (18,318); its CIs come from
+    # `python analysis/material_bert.py --compare-only` (results/material_bert_ci.csv).
+    # Adding it here would give one model two CIs.
     ("rating_predictions.csv", "parent_asin", "average_rating", "rmse"),
     ("rating_predictions.csv", "parent_asin", "average_rating", "mae"),
     ("review_sentiment_predictions.csv", "parent_asin", "material_sentiment", "rmse"),

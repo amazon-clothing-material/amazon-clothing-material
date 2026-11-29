@@ -2,10 +2,10 @@
 
 Reads `data/sample.parquet` when it exists (built by `src/make_sample.py`,
 Rui Song). Until then it builds the same schema from the first 10,000 records
-in `data/meta_head.jsonl`, labeled by the shared rule `explore_sample.dominant()`
+in `data/meta_head.jsonl`, labeled by the shared rule `src.labels.dominant()`
 (percentage composition strings only), with every composition segment removed
-from `text` and an 80/20 train/test split on the project seed. Switch the
-import to `src/labels.py` when Rui's move lands.
+from `text` and an 80/20 train/test split on the project seed. Smoke tests only:
+the pilot is not the 250k data behind the reported results.
 
 Self-check: python analysis/load_data.py
 """
@@ -25,7 +25,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from explore_sample import DETAIL_KEYS, dominant  # noqa: E402  the one labeling rule
+from src.labels import DETAIL_KEYS, dominant  # noqa: E402  the one labeling rule
 
 DATA_DIR = ROOT / "data"
 SEED = 42
@@ -94,6 +94,8 @@ def load_data() -> tuple[pd.DataFrame, str]:
         commit = subprocess.run(["git", "log", "-1", "--format=%h", "--", "src/make_sample.py"],
                                 cwd=ROOT, capture_output=True, text=True).stdout.strip()
         return df, f"data/sample.parquet ({len(df):,} rows, make_sample.py {commit or 'uncommitted'})"
+    print("!" * 70 + "\nWARNING: data/sample.parquet not found; using the 10k PILOT file. "
+          "Smoke tests only, NOT the reported 250k results.\n" + "!" * 70, file=sys.stderr)
     df = from_meta_head(DATA_DIR / "meta_head.jsonl")
     return df, f"data/meta_head.jsonl pilot ({len(df):,} rows)"
 

@@ -73,10 +73,10 @@ def main():
         subprocess.run([browser, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                         f"--user-data-dir={tmp / 'prof'}", "--virtual-time-budget=20000",
                         f"--print-to-pdf={out}", html.as_uri()], check=True, capture_output=True)
-    import fitz  # pymupdf; headless Edge cannot print a custom page-number footer
-    with fitz.open(out) as doc:
+    import pymupdf  # headless Edge cannot print a custom page-number footer
+    with pymupdf.open(out) as doc:
         for i, pg in enumerate(doc, 1):
-            pg.insert_textbox(fitz.Rect(0, 750, pg.rect.width, 770), str(i), fontname="tiro", fontsize=10, align=1)
+            pg.insert_textbox(pymupdf.Rect(0, 750, pg.rect.width, 770), str(i), fontname="tiro", fontsize=10, align=1)
         doc.save(str(out) + ".tmp");
     os.replace(str(out) + ".tmp", out)
     from pypdf import PdfReader

@@ -32,7 +32,7 @@ META_URL = ("https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/res
             "raw/meta_categories/meta_Clothing_Shoes_and_Jewelry.jsonl")
 SETUP = f"""pip install -r requirements.txt
 mkdir -p data
-curl -L {META_URL} -o data/meta_Clothing_Shoes_and_Jewelry.jsonl   # about 18 GB
+curl -L -C - -o data/meta_Clothing_Shoes_and_Jewelry.jsonl {META_URL}   # about 18 GB
 python -m src.make_sample data/meta_Clothing_Shoes_and_Jewelry.jsonl --n 250000   # a few minutes
 python analysis/material_tfidf.py   # about 6 to 26 minutes, writes models/material_tfidf.joblib"""
 

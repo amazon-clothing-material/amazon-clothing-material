@@ -9,7 +9,7 @@ Run from the repo root:
 Reads `data/sample.parquet` when it exists (built by `src/make_sample.py`,
 Rui Song). Until then it falls back to the first 10,000 metadata records in
 `data/meta_head.jsonl` and labels them with the shared rule in
-`explore_sample.dominant()` — percentage composition strings only, exactly
+`src.labels.dominant()` — percentage composition strings only, exactly
 as AGENTS.md specifies.
 
 Outputs descriptive_stats.csv and categorical_summary.csv (D0) and eleven
@@ -278,9 +278,9 @@ finish(fig_d4, f"Only {100 * overall:.0f}% of listings (orange line) state a mat
 fig_d4.update_layout(margin=dict(l=260))
 
 # %% D5: Task C material-sentiment score and polar sentences per product
-# Reuses the lexicon and polarity() of analysis/review_sentiment.py: that file runs the whole
-# model at import, so only its part above "Load the sample" is executed here. The reviews come
-# from the local cache data/reviews_sample.parquet it wrote (no re-stream of the 7 GB file).
+# Reuses the lexicon and polarity() of analysis/sentiment_lexicon.py (shared with
+# review_sentiment.py). The reviews come from the local cache data/reviews_sample.parquet
+# that script wrote (no re-stream of the 7 GB file).
 
 REVIEWS_CACHE = DATA_DIR / "reviews_sample.parquet"
 charts = {"01_material_counts": fig1, "02_rating_by_material": fig2,
@@ -289,19 +289,17 @@ charts = {"01_material_counts": fig1, "02_rating_by_material": fig2,
           "07_rating_histogram": fig_d1, "08_rating_number_log": fig_d2,
           "09_text_words_by_material": fig_d3, "10_labeled_share_by_department": fig_d4}
 if REVIEWS_CACHE.exists():
-    rs_path = ROOT / "analysis" / "review_sentiment.py"
-    lex = {"__file__": str(rs_path), "__name__": "review_sentiment_lexicon"}
-    exec(compile(rs_path.read_text(encoding="utf-8").split("# %% Load the sample")[0], str(rs_path), "exec"), lex)
+    import sentiment_lexicon as lex
     rev = pd.read_parquet(REVIEWS_CACHE).reset_index(names="review_id")
-    sent = (rev.assign(sentence=lambda d: (d.title + ". " + d.text).str.split(lex["SENTENCE_SPLIT"], regex=True))
-            .explode("sentence").assign(sentence=lambda d: d.sentence.fillna("").map(lex["normalize"]))
-            .loc[lambda d: d.sentence.str.contains(lex["MATERIAL_WORD"])]
-            .assign(polarity=lambda d: d.sentence.map(lex["polarity"])).query("polarity != 0"))
+    sent = (rev.assign(sentence=lambda d: (d.title + ". " + d.text).str.split(lex.SENTENCE_SPLIT, regex=True))
+            .explode("sentence").assign(sentence=lambda d: d.sentence.fillna("").map(lex.normalize))
+            .loc[lambda d: d.sentence.str.contains(lex.MATERIAL_WORD)]
+            .assign(polarity=lambda d: d.sentence.map(lex.polarity)).query("polarity != 0"))
     per = sent.groupby("parent_asin").polarity.agg(polar="size", sentiment=lambda p: (p > 0).mean())
-    MIN_POLAR = lex["MIN_POLAR"]
+    MIN_POLAR = lex.MIN_POLAR
     kept = per.query("polar >= @MIN_POLAR")
     n_prod = rev.parent_asin.nunique()
-    print(f"\nD5 Task C: {len(rev):,} reviews of {n_prod:,} products (<= {lex['MAX_REVIEWS']} each); "
+    print(f"\nD5 Task C: {len(rev):,} reviews of {n_prod:,} products (<= {lex.MAX_REVIEWS} each); "
           f"{len(per):,} products have >= 1 polar material sentence, {len(kept):,} have >= {MIN_POLAR} (Task C targets; "
           f"review_sentiment.csv has 12,304 train + 3,093 test = 15,397)")
     print(f"polar sentences per product: median {per.polar.median():.0f}, mean {per.polar.mean():.1f}, "

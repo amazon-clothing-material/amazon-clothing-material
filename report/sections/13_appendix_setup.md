@@ -31,7 +31,7 @@ python analysis/review_sentiment.py  # Task C: lexicon sentiment (first run stre
                                      # data/reviews_sample.parquet; a rerun takes ~8 min)
 ```
 
-Confidence intervals are computed from the saved prediction files, without retraining, with the shared bootstrap helper in `src/evaluate.py` (1,000 resamples, seed 42):
+Confidence intervals are computed from the saved prediction files, without retraining, with the shared bootstrap helper in `src/evaluate.py` (1,000 resamples, seed 42). The run takes about 3 to 4 minutes and overwrites `results/ci_summary.csv` and the per-class F1 chart `results/material_per_class_f1.*`:
 
 ```bash
 python analysis/ci_from_predictions.py
@@ -45,4 +45,6 @@ Run the demo from the repository root:
 streamlit run app/app.py
 ```
 
-The demo loads the saved Task A pipeline from `models/` (created by `analysis/material_tfidf.py`; the folder is not committed). On a fresh clone, work through the steps above in order before starting the demo: download the data, build the sample with `make_sample`, then run `analysis/material_tfidf.py` to train and save the pipeline the demo loads.
+The demo loads the saved Task A pipeline from `models/` (created by `analysis/material_tfidf.py`; the folder is not committed). On a fresh clone, work through the steps above in order before starting the demo: download the data, build the sample with `make_sample`, then run `analysis/material_tfidf.py` to train and save the pipeline the demo loads. The demo model is the sigmoid-calibrated linear SVM (macro-F1 0.643, accuracy 0.7976, `results/demo_model.csv`).
+
+Build the PDF (Windows, Edge or Chrome and quarto installed; `pymupdf` and `pypdf` come from `requirements.txt`): `python report/build.py`.

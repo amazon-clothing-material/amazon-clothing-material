@@ -73,8 +73,8 @@ fig2 = go.Figure(go.Bar(x=bym.material_sentiment, y=bym.material,
                         textposition="outside",
                         marker_color=bym.color))
 fig2.update_layout(
-    title="Fabric sentiment by material class (confidence intervals "
-          "pending)<br><sup>Mean per-product material sentiment; "
+    title="Fabric sentiment by material class"
+          "<br><sup>Mean per-product material sentiment; "
           "grey classes have too few products to read</sup>",
     xaxis_title="Mean material sentiment (share positive, per product)",
     yaxis_title="Material class")

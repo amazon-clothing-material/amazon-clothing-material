@@ -1,6 +1,6 @@
 # Model note — Material sentiment from review text (Task C)
 
-_Owner: Nguyen Ha · Role: Modeling · Script: `analysis/review_sentiment.py` · Plan: `docs/feature-plan.md` (Task C) · Status: version 1 (lexicon) on the ~250k sample (`data/sample.parquet (249,762 rows, make_sample.py 2219c1e)`, seed 42), scored through `src/evaluate.py`; confidence intervals pending. Command `python analysis/review_sentiment.py`, run on Windows 11 (CPU), 805 s for the one-time pass over the reviews file, 486 s for a rerun from the cache._
+_Owner: Nguyen Ha · Role: Modeling · Script: `analysis/review_sentiment.py` · Plan: `docs/feature-plan.md` (Task C) · Status: version 1 (lexicon) on the ~250k sample (`data/sample.parquet (249,762 rows, make_sample.py 2219c1e)`, seed 42), scored through `src/evaluate.py`; 95% bootstrap confidence intervals in `results/ci_summary.csv`. Command `python analysis/review_sentiment.py`, run on Windows 11 (CPU), 805 s for the one-time pass over the reviews file, 486 s for a rerun from the cache._
 
 ## Why this task exists
 
@@ -29,7 +29,7 @@ Predicting both targets from the Task B listing features on the same 3,093 test 
 | Star average | Mean baseline | 0.4695 | 0.3422 | 1.0000 |
 | Star average | XGBoost | 0.4487 | 0.3194 | 0.9557 |
 
-XGBoost did not beat the mean baseline on RMSE for material sentiment (0.7% worse, MAE 0.5% better; confidence intervals pending), while on the same products it improves the star average by 4.4% in RMSE. Listing fields carry some signal about the overall rating (plausibly price and department relate to fit and expectations), but little about how the fabric feels, which we think is only known after someone wears it (untested).
+XGBoost did not beat the mean baseline on RMSE for material sentiment (0.7% worse, MAE 0.5% better; paired 95% CI of XGBoost minus baseline −0.0008 to +0.0045 for RMSE and −0.0036 to +0.0014 for MAE, both including zero, so no measurable difference), while on the same products it improves the star average by 4.4% in RMSE. Listing fields carry some signal about the overall rating (plausibly price and department relate to fit and expectations), but little about how the fabric feels, which we think is only known after someone wears it (untested).
 
 ## Error analysis
 
