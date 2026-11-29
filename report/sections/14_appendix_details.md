@@ -99,18 +99,47 @@ On the 17,603 test listings of the eight classes other than `other` and `metal`,
 
 Three real errors show why DistilBERT is wrong. A Van Heusen cotton shirt, predicted polyester, names no material anywhere in its cleaned text ("Wrinkle-resistant and stain-repellant" is the kind of cue a model can read as synthetic); an AONIJIE nylon hydration vest, predicted polyester, names none of the 26 material names in `src/labels.py`; and a Modfine shirt labeled polyester, predicted cotton, reads "Cotton,Polyester … Material: , ." with its percentages blanked by our leakage rule, so its dominant fiber cannot be read from the text.
 
+![Confusion matrix of the unweighted DistilBERT on the 18,318 Task A test listings (true class by row, predicted class by column).](../../results/material_bert_confusion.png){width=50%}
+
+Cotton and polyester are confused with each other 1,221 times (641 cotton listings predicted polyester and 580 the reverse), 6.7% of the test set, and 27.4% of nylon listings (304 of 1,110) and 27.9% of rayon listings (272 of 975) are predicted polyester (our arithmetic from `results/material_bert_confusion.csv`). A possible reason, which we did not test, is that garments of the same type are sold in several fibers, so the listing text alone cannot always separate them.
+
 ## B.5 Task B detail
+
+| Task B model | RMSE | 95% CI of RMSE | MAE | Gain in RMSE | Gain in MAE |
+|---|---|---|---|---|---|
+| Weighted mean baseline | 0.4955 | 0.4908–0.5001 | 0.3817 | — | — |
+| Random forest | 0.5044 | 0.4998–0.5088 | 0.3853 | −1.8% | −0.9% |
+| XGBoost | 0.4761 | 0.4715–0.4808 | 0.3620 | +3.9% | +5.2% |
+
+Table B.1. Task B test results on the 34,836 test listings (gains relative to the baseline, our arithmetic from the rounded table values).
 
 The MAE intervals are 0.3784–0.3849 for the baseline, 0.3822–0.3884 for the random forest, and 0.3588–0.3651 for XGBoost, and the paired MAE differences from the baseline are −0.0210 to −0.0184 for XGBoost and +0.0014 to +0.0059 for the random forest. The earlier unfiltered run scored a different and noisier test set, and the lower errors of the filtered run likely mostly reflect the cleaner target, not a better model. The random forest being worse than the weighted mean baseline reverses the pilot, where it tied the baseline. The "unknown" material group (20,671 of the 34,836 test listings) has the largest RMSE at 0.4984, above every labeled material, whose RMSE runs from 0.3633 (rubber, 49 listings) to 0.4568 (polyester); among labeled groups with at least 100 test listings it runs from 0.4106 (nylon) to 0.4568 (`results/rating_residuals_by_material.csv`). The 200 largest misses are products with a true average of 1.2 to 2.8 (median 2.3) that XGBoost scores between 3.51 and 4.44; they have 5 to 290 ratings (median 8, computed from `data/sample.parquet`), so after the filter they are no longer single-buyer scores, and the listing-only model did not flag them.
 
 ## B.6 Task C detail
 
+| Target | Model | RMSE | MAE | RMSE vs. baseline |
+|---|---|---|---|---|
+| Material sentiment | Mean baseline | 0.2795 | 0.2275 | 1.0000 |
+| Material sentiment | XGBoost | 0.2815 | 0.2264 | 1.0072 |
+| Star average | Mean baseline | 0.4695 | 0.3422 | 1.0000 |
+| Star average | XGBoost | 0.4487 | 0.3194 | 0.9557 |
+
+Table B.2. Task C test results on the same 3,093 test products.
+
 The share of reviews containing a material sentence is 18.6% for 1-star reviews and 22.8%, 22.7%, 21.1%, and 15.8% for 2 to 5 stars (`material_mention_share_by_star` in `results/review_sentiment_run.json`), so about four in five 1-star reviews do not mention the material in words the lexicon matches. The share of polar material sentences scored positive is 17.8% for 1-star reviews (11,783 sentences), then 34.8% and 53.8%, then 80.5% for 4-star and 94.8% for 5-star reviews (85,677 sentences). Agreement of the SST-2 model with the lexicon is 85.3% overall on the 146,981 polar sentences (Cohen's kappa 0.617), lowest at 3 stars (73.1%) and highest at 5 stars (90.3%) (`results/taskc_sst2_by_rating.csv`). The disagreements are mostly one-directional: 16,298 sentences are lexicon-positive and SST-2-negative, against 5,327 the other way. The lexicon misses words it has no entry for ("the material is so irritating" scores neutral and is dropped) and counts some shoe-part sentences as fabric feel ("the sole is soft").
 
-![Share of material sentences the lexicon scores positive, by the review's star rating, over the 209,830 material sentences (`results/task_c_positive_by_stars.png`).](../../results/task_c_positive_by_stars.png){width=60%}
+The bar chart of these shares is in the Data analysis section.
 
 By material class (labeled products only), cotton (2,754 products) and polyester (3,348) draw the most negative fabric sentiment, at 0.773 and 0.776, and leather (392) and the `other` class (338) the least, at 0.843 and 0.841; metal (2 products) and rubber (3) are too small to read. The spread across classes is small, 0.07 from cotton to leather, against a per-product standard deviation of about 0.28. The 95% intervals on the 3,093 test products are RMSE 0.2715–0.2874 for the baseline and 0.2732–0.2894 for XGBoost, and MAE 0.2219–0.2332 and 0.2203–0.2323 (`python analysis/ci_from_predictions.py`, from `results/review_sentiment_predictions.csv`).
 
 ## B.7 Cleaning residue
 
 After the stricter filter in `analysis/load_data.py`, 42 labeled listings (10 in the test set) still contain a stray percent sign in forms the labeling rule does not read, such as "%100 cotton" or "lOO%", and 1,048 spell out "N percent". A stricter cleaner is left for later, and the shared helper in `src/` should be fixed so every script is clean by default.
+
+## B.8 Departures from the submitted proposal
+
+We departed from the submitted proposal in three ways. We did not run its gradient-boosted trees over text and structured features for material classification; DistilBERT is the nonlinear text model we compared instead. We used one fixed hashed (not stratified) train/test split with bootstrap and paired-difference intervals, plus a 20% validation split inside training for DistilBERT's epoch choice, instead of the proposed cross-validation. We dropped the proposal's review aggregates as rating features because they derive from the item's own reviews and leak the target, and added Task C after instructor feedback.
+
+## B.9 Run times
+
+The CPU runs (steps in Appendix A) took 1,537 s for Task A (including the calibrated demo model), 1,265 s for Task B, and 486 s for Task C from its review cache on a Windows 11 laptop with 16 GB of RAM, and DistilBERT took 1,719.8 s for both settings on one NVIDIA GeForce RTX 5090 Laptop GPU.
