@@ -250,9 +250,16 @@ q = labeled.groupby("material").text_words.describe()[["count", "25%", "50%", "7
 print(f"\nD3 cleaned-text word count by material (labeled rows, n={len(labeled):,}; chart axis clipped at p99 = {cap:.0f}):")
 print(q.to_string())
 fig_d3 = go.Figure([go.Box(y=labeled.text_words[labeled.material == m], name=m, marker_color=BLUE, boxpoints=False) for m in order])
-finish(fig_d3, f"Listing text is short for every material:<br>median {labeled.text_words.median():.0f} words (labeled rows)",
-       "Dominant material", "Cleaned-text length (words, clipped at 99th percentile)")
+med = labeled.groupby("material").text_words.median().sort_values()
+print(f"overall labeled median {labeled.text_words.median():.1f} words; class medians {med.iloc[0]:.1f} ({med.index[0]}) "
+      f"to {med.iloc[-1]:.1f} ({', '.join(med.index[med == med.iloc[-1]])})")
+finish(fig_d3, f"Median text length runs from {med.iloc[0]:.0f} words ({med.index[0]})<br>"
+       f"to {med.iloc[-1]:.0f} ({' and '.join(med.index[med == med.iloc[-1]])}) across materials",
+       "Dominant material", "Words in cleaned listing text")
 fig_d3.update_yaxes(range=[0, cap])
+fig_d3.add_annotation(text=f"Axis clipped at the 99th percentile ({cap:.0f} words)", xref="paper", yref="paper",
+                      x=1, y=1, showarrow=False, xanchor="right", yanchor="bottom", font_size=14)
+fig_d3.update_layout(margin=dict(l=90))
 
 # %% D4: labeled share by department (coverage / selection bias)
 
