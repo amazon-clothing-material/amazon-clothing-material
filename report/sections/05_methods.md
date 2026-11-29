@@ -1,12 +1,12 @@
 # Proposed method
 
-For Task A each cleaned listing becomes a TF-IDF vector over word unigrams and bigrams (terms found in at least two listings, up to 60,000), with the weight of term $t$ in listing $d$
+For Task A each cleaned listing becomes a TF-IDF vector over word unigrams and bigrams, a simple and strong baseline for text classification [13] (terms found in at least two listings, up to 60,000), with the weight of term $t$ in listing $d$
 
 $$w_{t,d} = \bigl(1 + \log \text{tf}_{t,d}\bigr)\cdot\left(\log\frac{1 + N}{1 + \text{df}_t} + 1\right),$$
 
-where $N$ is the number of training listings and $\text{df}_t$ is how many contain $t$; each vector is scaled to unit length. The inverse document frequency lowers words found in nearly every listing ("size", "color") while raising rare ones ("linen"), and bigrams let the model see phrases such as "genuine leather" as units (Wang and Manning [13] found bigrams a mixed bag in topical classification).
+where $N$ is the number of training listings and $\text{df}_t$ is how many contain $t$; each vector is scaled to unit length. The inverse document frequency lowers words found in nearly every listing ("size", "color") while raising rare ones ("linen"), and bigrams let the model see phrases such as "genuine leather" as units.
 
-Logistic regression turns the vector into class probabilities with a softmax and minimizes a class-weighted log loss with an $L_2$ penalty ($C = 1$). The class weight $c_k = n / (K n_k)$ makes each listing of a rare class count more, so polyester and cotton do not drown out the other fibers; NLP models "tend to perform poorly on less frequent classes" [2]. Its probabilities give the demo a confidence score, but it cannot tell "not cotton" from "cotton". The linear SVM uses the same features and class weights but learns, per class, the widest-margin hyperplane against the rest with a squared hinge loss, so it focuses on borderline listings (objectives in Appendix B); both train in seconds on a CPU.
+Logistic regression turns the vector into class probabilities with a softmax and minimizes a class-weighted log loss with an $L_2$ penalty ($C = 1$). The class weight $c_k = n / (K n_k)$ makes each listing of a rare class count more, so polyester and cotton do not drown out the other fibers; NLP models "tend to perform poorly on less frequent classes" [2]. The linear SVM uses the same features and class weights but learns, per class, the widest-margin hyperplane against the rest with a squared hinge loss, so it focuses on borderline listings (objectives in Appendix B); both train in seconds on a CPU.
 
 DistilBERT [10] is the contrast: a 6-layer transformer that reads each word in context. We feed it the first 256 word pieces of the same cleaned text, add a small classification head, and fine-tune every weight (settings in Appendix B) with the plain loss or the class weight $c_k$. The number of epochs (at most 3) is chosen on a validation set, 20% of the training listings held out with seed 42, never on the test set, and the report leads with the setting that has the higher validation macro-F1, a rule set before any test score existed.
 

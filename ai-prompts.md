@@ -112,3 +112,9 @@ Every prompt sent to any AI tool for this project, in the order used. The report
 | 2026-11-28 | Claude Code | Finish the open work first; before the slides, review the instructor's project checklist. | `report/build.py`, `report/sections/` |
 | 2026-11-28 | Claude Code | Review the report against the Canvas criteria checklist (pasted) before making slides. | `report/sections/` |
 | 2026-11-28 | Claude Code | Commit the rubric fixes together with the open work, and apply all planned rubric fixes. | `report/`, `report/build.py`, `report/assets/` |
+| 2026-11-28 | Claude Code | Commit and push the reviewed report fixes and open a pull request. | Git (PR #5) |
+| 2026-11-28 | Claude Code | Make the slides as a PowerPoint deck from scratch, for one speaker. | Presentation slides and script |
+| 2026-11-28 | Claude Code | Add any missing analysis charts with plotly and make sure the project starts with a descriptive analysis. | `analysis/eda.py`, `analysis/ci_from_predictions.py`, `results/eda/`, `report/sections/` |
+| 2026-11-28 | Claude Code | Tick the finished issues and close them. | GitHub issues #2, #3 |
+| 2026-11-28 | Claude Code | Add a Week 4 issue and complete. | GitHub issue #6 |
+| 2026-11-28 | Claude Code | Check everything to finalize. | `README.md`, `requirements.txt`, `AGENTS.md`, `LICENSE`, `docs/`, `analysis/`, `app/app.py`, `report/sections/` |

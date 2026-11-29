@@ -16,6 +16,28 @@ This appendix holds the detail that the body of the report cites but does not re
 
 The ten classes have the following numbers of labeled listings: cotton 30,032, polyester 28,505, leather 15,772, nylon 5,393, rayon 4,800, other 3,431, spandex 1,886, wool 708, rubber 300, and metal 152, which sum to 90,979. The pilot's nine classes differ: the 250k class list adds `other`, `rubber`, and `metal`, while acrylic and polyurethane are filed under `other`. The pilot (first 10,000 records) labeled 46.0% of listings, against 36.4% in the 250k sample. Among priced listings, price is right-skewed (median \$22.50, mean \$44.80, maximum \$12,500), so the models receive $\log(1 + \text{price})$, and the share of missing prices runs from 41.7% (Unisex Adult) to 84.5% (Unisex-adult (luggage only)).
 
+Table B.0 gives the full descriptive statistics behind Table A (`results/eda/descriptive_stats.csv`; the percentiles and extremes are of the 249,762 listings, and only 50,389 have a price).
+
+| Variable | n non-null | % missing | Mean | SD | Min | 25% | Median | 75% | Max |
+|---|---|---|---|---|---|---|---|---|---|
+| Price (USD) | 50,389 | 79.825 | 44.796 | 144.958 | 0.01 | 14.99 | 22.5 | 39.98 | 12,500 |
+| Average rating | 249,762 | 0 | 4.082 | 0.753 | 1 | 3.8 | 4.2 | 4.6 | 5 |
+| Rating number | 249,762 | 0 | 132.719 | 794.084 | 1 | 3 | 12 | 56 | 142,454 |
+| Title words | 249,762 | 0 | 11.644 | 5.314 | 0 | 7 | 11 | 15 | 80 |
+| Cleaned-text words | 249,762 | 0 | 112.263 | 120.391 | 0 | 22 | 77 | 156 | 3,002 |
+
+Table B.0. Descriptive statistics of the sample. The labeled share is 90,979 of 249,762 listings (36.4%) overall, 72,661 of 199,838 (36.4%) in the training split, and 18,318 of 49,924 (36.7%) in the test split (`results/eda/categorical_summary.csv`).
+
+![Histogram of the average rating of all 249,762 products: 67.1% are rated at least 4.0, 14.1% exactly 5.0, and 3.0% at most 2.0 (mean 4.08, median 4.20; `results/eda/07_rating_histogram.png`).](../../results/eda/07_rating_histogram.png){width=50%}
+
+![Distribution of the number of ratings per product (all 249,762 products, log scale). The at-least-5-ratings filter for Task B drops 76,571 products (30.7%) and cuts the training set from 199,838 to 138,355 and the test set from 49,924 to 34,836 (`results/eda/08_rating_number_log.png`).](../../results/eda/08_rating_number_log.png){width=50%}
+
+![Cleaned-text word count by material class for the 90,979 labeled listings: the overall median is 92.0 words and class medians run from 72.5 (wool) to 115.0 (rayon, nylon); the axis is clipped at the 99th percentile, 478 words (`results/eda/09_text_words_by_material.png`).](../../results/eda/09_text_words_by_material.png){width=50%}
+
+![Labeled share by department (departments lower-cased, at least 1,000 listings): from 18.2% (unknown) to 55.3% (baby-boys), against 37.2% for womens, 45.3% for mens, and 36.4% overall (`results/eda/10_labeled_share_by_department.png`).](../../results/eda/10_labeled_share_by_department.png){width=50%}
+
+![Task C. Left: material-sentiment score of the 15,397 qualifying products (mean 0.780, median 0.889, 47.0% exactly 1.0, 18.4% at or below 0.5). Right: polar material sentences per product among products with at least one; the median is 1 and 76.2% have fewer than 3, which is why the at-least-3 rule keeps 15,397 (`results/eda/11_task_c_sentiment.png`).](../../results/eda/11_task_c_sentiment.png){width=50%}
+
 ```mermaid
 flowchart LR
     subgraph S0["Source"]
@@ -23,7 +45,7 @@ flowchart LR
     end
 
     subgraph S1["Sample & labels"]
-        pilot["explore_sample.py · analysis/load_data.py<br/>10k pilot (meta_head.jsonl)<br/>superseded by the 250k run"]
+        pilot["analysis/load_data.py<br/>10k pilot (meta_head.jsonl)<br/>superseded by the 250k run"]
         labels["src/labels.py<br/>dominant() · %-string labels only"]
         makesample["src/make_sample.py<br/>sample by parent_asin hash · seed 42"]
         sample[("data/sample.parquet<br/>249,762 rows · 36.4% labeled<br/>split = train / test")]

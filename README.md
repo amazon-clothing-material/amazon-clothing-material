@@ -4,7 +4,7 @@
 
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Course project](https://img.shields.io/badge/CS6140-course%20project-lightgrey)
-![Status](https://img.shields.io/badge/status-week%204%20done-brightgreen)
+![Status](https://img.shields.io/badge/status-final%20report%20in%20review-yellow)
 
 A final project for CS6140 Machine Learning (Fall 2026, Northeastern University — Silicon Valley Campus, Prof. Mohammadhossein Toutiaee), built by a team of three graduate students.
 
