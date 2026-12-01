@@ -68,7 +68,9 @@ def fetch_model() -> bool:
         data = urllib.request.urlopen(MODEL_URL, timeout=60).read()
         if hashlib.sha256(data).hexdigest() != MODEL_SHA256:
             return False
-        MODEL.write_bytes(data)
+        tmp = MODEL.with_suffix(".tmp")
+        tmp.write_bytes(data)
+        tmp.replace(MODEL)  # atomic: an interrupted write never leaves a truncated model behind
     except Exception:
         return False
     return True
