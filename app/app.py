@@ -61,16 +61,28 @@ EXAMPLES = {
 }
 
 
-def fetch_model() -> bool:
-    """Hosted demo: download the model once and load it only if its SHA-256 matches (joblib is pickle)."""
+@st.cache_resource(show_spinner="Downloading the model (first visit only, about 20 seconds)...")
+def fetch_model() -> None:
+    """Hosted demo: download the model and keep it only if its SHA-256 matches (joblib is pickle).
+
+    Cached per server process, so when many visitors arrive at once (a QR code in class) only the
+    first one downloads and the others wait for it. A failure raises and is not cached, so the next
+    visitor retries.
+    """
+    data = urllib.request.urlopen(MODEL_URL, timeout=60).read()
+    if hashlib.sha256(data).hexdigest() != MODEL_SHA256:
+        raise ValueError("downloaded model failed the SHA-256 check")
+    MODEL.parent.mkdir(exist_ok=True)
+    tmp = MODEL.with_suffix(".tmp")
+    tmp.write_bytes(data)
+    tmp.replace(MODEL)  # atomic: an interrupted write never leaves a truncated model behind
+
+
+def model_ready() -> bool:
+    if MODEL.exists():
+        return True
     try:
-        MODEL.parent.mkdir(exist_ok=True)
-        data = urllib.request.urlopen(MODEL_URL, timeout=60).read()
-        if hashlib.sha256(data).hexdigest() != MODEL_SHA256:
-            return False
-        tmp = MODEL.with_suffix(".tmp")
-        tmp.write_bytes(data)
-        tmp.replace(MODEL)  # atomic: an interrupted write never leaves a truncated model behind
+        fetch_model()
     except Exception:
         return False
     return True
@@ -101,8 +113,9 @@ st.title("What is it made of?")
 st.write("Paste an Amazon clothing listing. The model guesses the main material from the words alone, "
          "after the composition line has been removed.")
 
-if not MODEL.exists() and not fetch_model():
-    st.error("No model in models/ yet. From the repo root, set up the data and train the model once:")
+if not model_ready():
+    st.error("The model could not be downloaded. Refresh the page to try again, or, from the repo root, "
+             "set up the data and train the model once:")
     st.code(SETUP, language="bash")
     st.stop()
 
