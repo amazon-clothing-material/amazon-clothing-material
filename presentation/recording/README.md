@@ -46,6 +46,8 @@ The course asks for a video where we can be seen. Each of us records our own web
 
 You record **one clip for each scene you speak in**: Nguyen 6 clips, Yanglin 6, Rui 5. If you stumble, redo only that scene.
 
+**Read naturally and clearly; do not rush.** Follow the captions, but small timing differences are fixed in editing. Nguyen lines up every clip, adjusts the pace slightly where needed, and re-times the slides to your voices if a scene runs long. Just try not to run far into the next speaker's caption.
+
 The table "your clips" at the end of [`script_3speakers.md`](script_3speakers.md) gives four things for each clip:
 - the exact file name;
 - **Play from:** where to start the video;
