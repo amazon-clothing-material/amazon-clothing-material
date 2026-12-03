@@ -59,6 +59,23 @@ For each clip:
 4. Read your lines in that scene when their captions appear. Stay quiet while someone else's caption is up.
 5. Stop recording at **Stop at**.
 
+### What the clap is for
+
+"Clap" means **one loud hand clap in front of your face, near the mic**.
+
+Everyone presses record at a slightly different moment, so Nguyen cannot tell which second of your clip matches which second of the video. A clap makes a sharp spike in the audio that is easy to find. If your clap is at second 5.3 of your file and the clock showed 1:10 when you clapped, then second 5.3 of your clip lines up with 1:10 of the video, and so do all your lines after it. The clap always falls at a moment when you are not speaking, so it is cut out and nobody hears it.
+
+### Worked example: Rui, scene 4
+
+The script lists this clip as `cs6140_s04_rui_take1.mp4`, with **Play from 1:06**, **Clap at 1:10** and **Stop at 1:39**.
+
+1. Rui drags `video_silent.mp4` to 1:06 and pauses it.
+2. Rui starts the webcam recording, then presses play on the video.
+3. When the clock in the bottom-right corner of the video shows **1:10**, Rui claps once.
+4. From 1:12, Rui reads the five scene 4 lines as their captions appear.
+5. When the clock shows **1:39**, Rui stops recording.
+6. Rui renames the file to `cs6140_s04_rui_take1.mp4` and uploads it to the Drive folder.
+
 ## File names
 
 Every clip is named `cs6140_s<scene>_<name>_take<N>.<ext>`. The scene number has two digits, so the files sort in video order.
@@ -72,6 +89,39 @@ Every clip is named `cs6140_s<scene>_<name>_take<N>.<ext>`. The scene number has
 
 - **Retakes:** if you record a scene again, raise the take number and never reuse an old name. The highest take is the one we use, unless you tell Nguyen otherwise.
 - **Format:** lowercase, underscores, no spaces. Keep the extension your recorder gives (`.mp4` or `.mov`), and do not convert or trim the file.
+
+### The full list: what the Drive folder should hold at the end
+
+17 files, one per scene per speaker. Scene 12 has three files, because all three of us speak in it and each records only their own part.
+
+```
+cs6140_s00_nguyen_take1.mp4
+cs6140_s01_nguyen_take1.mp4
+cs6140_s02_yanglin_take1.mp4
+cs6140_s03_yanglin_take1.mp4
+cs6140_s04_rui_take1.mp4
+cs6140_s05_nguyen_take1.mp4
+cs6140_s06_nguyen_take1.mp4
+cs6140_s07_rui_take1.mp4
+cs6140_s08_yanglin_take1.mp4
+cs6140_s09_yanglin_take1.mp4
+cs6140_s10_nguyen_take1.mp4
+cs6140_s11_rui_take1.mp4
+cs6140_s12_nguyen_take1.mp4
+cs6140_s12_rui_take1.mp4
+cs6140_s12_yanglin_take1.mp4
+cs6140_s13_yanglin_take1.mp4
+cs6140_s14_rui_take1.mp4
+```
+
+**A retake adds a file; it does not replace one.** If Rui redoes scene 4, the folder holds both files, and the higher take is used:
+
+```
+cs6140_s04_rui_take1.mp4   (first try, kept)
+cs6140_s04_rui_take2.mp4   (second try, this one is used)
+```
+
+**Recorders that save .mov** (iPhone, QuickTime) keep that ending: `cs6140_s04_rui_take1.mov`. Change only the name part.
 
 ## Where to upload
 
