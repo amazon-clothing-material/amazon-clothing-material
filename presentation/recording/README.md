@@ -8,6 +8,8 @@ The course asks for a video where we can be seen. Each of us records our own web
 | [`script_3speakers.md`](script_3speakers.md) | Who reads which line and when, a list of your own lines, and the step-by-step recording instructions. |
 | [`framing.png`](framing.png) | Where your face should sit in the camera frame. |
 
+**Upload your clips to the team Drive folder:** https://drive.google.com/drive/folders/1rjWafH6ZXWVqkqgwRSKa4OeJRzjt7NgH (file names and steps are below).
+
 ## Before you record: set up the camera
 
 ![Where to sit in the frame](framing.png)
@@ -33,33 +35,48 @@ The course asks for a video where we can be seen. Each of us records our own web
 
 ## Quick test (1 minute)
 
-1. Record 10 seconds saying your name and the first line of your script.
+1. Record 10 seconds saying your name and the first line of your script. Name it `cs6140_test_<name>.mp4`; upload it to the Drive folder only if you want Nguyen to check your framing.
 2. Play it back and check three things:
    - you can hear yourself clearly;
    - your face is centered, as in `framing.png`;
    - the picture is not too dark.
 3. Fix whatever looks off, then do the real take.
 
-## The real take
+## The real takes: one short clip per scene
 
-Follow "How to record" in [`script_3speakers.md`](script_3speakers.md):
-- one take of the whole 5:00, without pausing the video;
-- read your lines when your name shows under the circle;
-- **clap once when the clock reads 4:57**;
-- name the file as below and send it to Nguyen.
+You record **one clip for each scene you speak in**: Nguyen 6 clips, Yanglin 6, Rui 5. If you stumble, redo only that scene.
+
+The table "your clips" at the end of [`script_3speakers.md`](script_3speakers.md) gives four things for each clip:
+- the exact file name;
+- **Play from:** where to start the video;
+- **Clap at:** when to clap. The clap is how your clip gets lined up, so never skip it;
+- **Stop at:** when to stop recording.
+
+For each clip:
+1. Drag the video to **Play from** and pause it there.
+2. Start your recording, then press play on the video.
+3. Clap once when the clock reads **Clap at**.
+4. Read your lines in that scene when their captions appear. Stay quiet while someone else's caption is up.
+5. Stop recording at **Stop at**.
 
 ## File names
 
-Use this pattern so the files sort in speaking order and every take is easy to find:
+Every clip is named `cs6140_s<scene>_<name>_take<N>.<ext>`. The scene number has two digits, so the files sort in video order.
 
-`cs6140_<number>_<name>_take<N>.<ext>`
+| Example | Meaning |
+|---|---|
+| `cs6140_s04_rui_take1.mp4` | Rui, scene 4, first try |
+| `cs6140_s04_rui_take2.mp4` | Rui, scene 4, second try |
+| `cs6140_s12_yanglin_take1.mov` | Yanglin, scene 12, first try, recorded as .mov |
+| `cs6140_test_nguyen.mp4` | Nguyen's quick test clip |
 
-| Who | Number | Real take | Second try | Quick test |
-|---|---|---|---|---|
-| Nguyen | 1 | `cs6140_1_nguyen_take1.mp4` | `cs6140_1_nguyen_take2.mp4` | `cs6140_1_nguyen_test.mp4` |
-| Yanglin | 2 | `cs6140_2_yanglin_take1.mp4` | `cs6140_2_yanglin_take2.mp4` | `cs6140_2_yanglin_test.mp4` |
-| Rui | 3 | `cs6140_3_rui_take1.mp4` | `cs6140_3_rui_take2.mp4` | `cs6140_3_rui_test.mp4` |
+- **Retakes:** if you record a scene again, raise the take number and never reuse an old name. The highest take is the one we use, unless you tell Nguyen otherwise.
+- **Format:** lowercase, underscores, no spaces. Keep the extension your recorder gives (`.mp4` or `.mov`), and do not convert or trim the file.
 
-- **Number:** the order in which each of us first speaks in the video (Nguyen, then Yanglin, then Rui).
-- **Take number:** if you record again, raise the take number and never reuse an old name. Send only your best take, or tell Nguyen which take to use.
-- **Format:** lowercase, underscores, no spaces. Keep the extension your recorder gives (`.mp4` or `.mov`), and do not convert the file.
+## Where to upload
+
+Upload every clip to the team Drive folder: **https://drive.google.com/drive/folders/1rjWafH6ZXWVqkqgwRSKa4OeJRzjt7NgH**
+
+- Put the files straight in the folder; no subfolders are needed, because the names already sort by scene.
+- Do not commit recordings to this repo.
+- Post in the group chat when your clips are up.
