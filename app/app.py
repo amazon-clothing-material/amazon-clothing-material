@@ -29,7 +29,7 @@ from load_data import strip_composition as strip_clauses  # noqa: E402  training
 from src.labels import label, strip_composition  # noqa: E402
 
 MODEL = ROOT / "models" / "material_tfidf.joblib"
-MODEL_URL = "https://github.com/johnha912/amazon-clothing-material/releases/download/demo-model-v1/material_tfidf.joblib"
+MODEL_URL = "https://github.com/amazon-clothing-material/amazon-clothing-material/releases/download/demo-model-v1/material_tfidf.joblib"
 MODEL_SHA256 = "ff2c90bf52c200a5fb3840b91269d977f00b6fd9db9afabd822c0479ce0c46f8"
 METRICS = ROOT / "results" / "demo_model.csv"
 META_URL = ("https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/"
