@@ -11,8 +11,10 @@ analysis/load_data.py), so the demo shows inference, not lookup. Forms neither
 step catches ("100 percent cotton", a full-width ％) reach the model here just as
 they reached it in training; AGENTS.md records how many training rows had them.
 """
+import hashlib
 import re
 import sys
+import urllib.request
 from pathlib import Path
 
 import joblib
@@ -27,6 +29,8 @@ from load_data import strip_composition as strip_clauses  # noqa: E402  training
 from src.labels import label, strip_composition  # noqa: E402
 
 MODEL = ROOT / "models" / "material_tfidf.joblib"
+MODEL_URL = "https://github.com/amazon-clothing-material/amazon-clothing-material/releases/download/demo-model-v1/material_tfidf.joblib"
+MODEL_SHA256 = "ff2c90bf52c200a5fb3840b91269d977f00b6fd9db9afabd822c0479ce0c46f8"
 METRICS = ROOT / "results" / "demo_model.csv"
 META_URL = ("https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/"
             "raw/meta_categories/meta_Clothing_Shoes_and_Jewelry.jsonl")
@@ -57,6 +61,33 @@ EXAMPLES = {
 }
 
 
+@st.cache_resource(show_spinner="Downloading the model (first visit only, about 20 seconds)...")
+def fetch_model() -> None:
+    """Hosted demo: download the model and keep it only if its SHA-256 matches (joblib is pickle).
+
+    Cached per server process, so when many visitors arrive at once (a QR code in class) only the
+    first one downloads and the others wait for it. A failure raises and is not cached, so the next
+    visitor retries.
+    """
+    data = urllib.request.urlopen(MODEL_URL, timeout=60).read()
+    if hashlib.sha256(data).hexdigest() != MODEL_SHA256:
+        raise ValueError("downloaded model failed the SHA-256 check")
+    MODEL.parent.mkdir(exist_ok=True)
+    tmp = MODEL.with_suffix(".tmp")
+    tmp.write_bytes(data)
+    tmp.replace(MODEL)  # atomic: an interrupted write never leaves a truncated model behind
+
+
+def model_ready() -> bool:
+    if MODEL.exists():
+        return True
+    try:
+        fetch_model()
+    except Exception:
+        return False
+    return True
+
+
 @st.cache_resource
 def load(path):
     return joblib.load(path)
@@ -82,8 +113,9 @@ st.title("What is it made of?")
 st.write("Paste an Amazon clothing listing. The model guesses the main material from the words alone, "
          "after the composition line has been removed.")
 
-if not MODEL.exists():
-    st.error("No model in models/ yet. From the repo root, set up the data and train the model once:")
+if not model_ready():
+    st.error("The model could not be downloaded. Refresh the page to try again, or, from the repo root, "
+             "set up the data and train the model once:")
     st.code(SETUP, language="bash")
     st.stop()
 
