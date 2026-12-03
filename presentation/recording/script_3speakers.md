@@ -22,7 +22,7 @@ Your clip is cropped into the circle on the right and shown whenever your name i
 6. Look at the camera when you speak. Between your lines, stay in frame, quiet and still: no talking, coughing or checking your phone.
 7. **When the clock reads 4:57, clap once, loudly, with your hands in front of your face and near the mic.** Nobody speaks then.
 8. Stop the recording after the clock reaches 5:00. Do not trim or edit the file.
-9. Name the file with your first name (`nguyen.mp4`, `yanglin.mov`, `rui.mp4`) and send it to Nguyen (Drive link or chat). Do not commit your recording to the repo.
+9. Name the file as in "File names" in `README.md` (for example `cs6140_2_yanglin_take1.mp4`) and send it to Nguyen (Drive link or chat). Do not commit your recording to the repo.
 
 ## Who reads what
 

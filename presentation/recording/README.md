@@ -46,4 +46,20 @@ Follow "How to record" in [`script_3speakers.md`](script_3speakers.md):
 - one take of the whole 5:00, without pausing the video;
 - read your lines when your name shows under the circle;
 - **clap once when the clock reads 4:57**;
-- name the file `nguyen`, `yanglin` or `rui` (`.mp4` or `.mov`) and send it to Nguyen.
+- name the file as below and send it to Nguyen.
+
+## File names
+
+Use this pattern so the files sort in speaking order and every take is easy to find:
+
+`cs6140_<number>_<name>_take<N>.<ext>`
+
+| Who | Number | Real take | Second try | Quick test |
+|---|---|---|---|---|
+| Nguyen | 1 | `cs6140_1_nguyen_take1.mp4` | `cs6140_1_nguyen_take2.mp4` | `cs6140_1_nguyen_test.mp4` |
+| Yanglin | 2 | `cs6140_2_yanglin_take1.mp4` | `cs6140_2_yanglin_take2.mp4` | `cs6140_2_yanglin_test.mp4` |
+| Rui | 3 | `cs6140_3_rui_take1.mp4` | `cs6140_3_rui_take2.mp4` | `cs6140_3_rui_test.mp4` |
+
+- **Number:** the order in which each of us first speaks in the video (Nguyen, then Yanglin, then Rui).
+- **Take number:** if you record again, raise the take number and never reuse an old name. Send only your best take, or tell Nguyen which take to use.
+- **Format:** lowercase, underscores, no spaces. Keep the extension your recorder gives (`.mp4` or `.mov`), and do not convert the file.
