@@ -67,6 +67,17 @@ For each clip:
 
 Everyone presses record at a slightly different moment, so Nguyen cannot tell which second of your clip matches which second of the video. A clap makes a sharp spike in the audio that is easy to find. If your clap is at second 5.3 of your file and the clock showed 1:10 when you clapped, then second 5.3 of your clip lines up with 1:10 of the video, and so do all your lines after it. The clap always falls at a moment when you are not speaking, so it is cut out and nobody hears it.
 
+### How to clap right
+
+1. Watch the clock in the bottom-right corner of the video. **Clap the moment it changes to your Clap at time** (for example, as it turns to 1:10), not roughly around it.
+2. **Clap once, sharp and loud**, like the first clap of applause. No soft claps, no rubbing, no double claps.
+3. Clap **in front of your face**, with both hands in the camera frame and **close to the mic**.
+4. Stay silent for about a second before and after the clap. Do not talk while you clap.
+5. **If you clap at the wrong time or forget, do not fix it mid-clip.** Stop and record that clip again as the next take (`take2`).
+6. With AirPods or a headset mic, clap near the headset so the mic picks it up.
+
+**How Nguyen finds it:** a clap shows up in the audio as a very short, very loud spike, much louder than speech. A script looks for it about 4 to 6 seconds into each clip, which is where it should be, because you start the video 4 seconds before the clap. Then two checks confirm it. Your hands should meet in the picture at that moment. Your first line should start about 2 seconds later, when its caption appears. A clap a few tenths of a second late is corrected from where your speech starts.
+
 ### Worked example: Rui, scene 4
 
 The script lists this clip as `cs6140_s04_rui_take1.mp4`, with **Play from 1:06**, **Clap at 1:10** and **Stop at 1:39**.
