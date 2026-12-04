@@ -13,16 +13,15 @@ How to read this file: scenes are numbered from 0 (the cover). Times are minutes
 ## How to record: one short clip per scene
 
 You record one clip for each scene you speak in (the list for each person is at the end of this file). If you make a mistake, redo only that scene.
-Each clip has a clap time. The clap is how Nguyen lines your clip up with the video, so never skip it.
+Nguyen lines each clip up with the video from where your speech starts, so **say nothing before your first line** (no "ok", no counting down).
 
 1. Set up the camera, light and seat as in `README.md` and `framing.png`: camera at eye level, face centered, quiet room, mic on, headphones.
 2. Open `video_silent.mp4` in a window at the top-center of your screen, right under the camera, or on a second device just under the camera.
 3. Drag the video to the **Play from** time of the clip and pause it there.
 4. Start the webcam recording (Photo Booth, the Windows Camera app or QuickTime, landscape, 1080p if you can). Then press play on the video.
-5. **When the clock reads the Clap at time, clap once, loudly, with your hands in front of your face and near the mic.**
-6. Read your lines in that scene when their captions appear. Stay quiet and still while someone else's caption is up.
-7. Stop the recording when the clock reads the **Stop at** time. Do not pause or skip the video while recording, and do not trim the file.
-8. Name the file exactly as listed (raise `take1` to `take2` if you redo it; keep `.mov` if your recorder makes .mov files; the highest take is the one used unless you tell Nguyen otherwise) and upload it to the team Drive folder: https://drive.google.com/drive/folders/1rjWafH6ZXWVqkqgwRSKa4OeJRzjt7NgH
+5. Stay silent until your first caption appears, then read your lines in that scene as their captions appear. Stay quiet and still while someone else's caption is up.
+6. Stop the recording when the clock reads the **Stop at** time. Do not pause or skip the video while recording, and do not trim the file.
+7. Name the file exactly as listed (raise `take1` to `take2` if you redo it; keep `.mov` if your recorder makes .mov files; the highest take is the one used unless you tell Nguyen otherwise) and upload it to the team Drive folder: https://drive.google.com/drive/folders/1rjWafH6ZXWVqkqgwRSKa4OeJRzjt7NgH
 
 ## Who reads what
 
@@ -34,7 +33,7 @@ Each clip has a clap time. The clap is how Nguyen lines your clip up with the vi
 
 ## Scene 0: Cover (0:00.0 - 0:08.5)
 
-- **Nguyen:** `cs6140_s00_nguyen_take1.mp4` · play from 0:00 · clap at **0:09** · stop at 0:10
+- **Nguyen:** `cs6140_s00_nguyen_take1.mp4` · play from 0:00 · stop at 0:10
 
 | Time | Speaker | Line | Seconds |
 |---|---|---|---:|
@@ -42,7 +41,7 @@ Each clip has a clap time. The clap is how Nguyen lines your clip up with the vi
 
 ## Scene 1: Intro: why it matters (0:08.5 - 0:34.1)
 
-- **Nguyen:** `cs6140_s01_nguyen_take1.mp4` · play from 0:02 · clap at **0:06** · stop at 0:36
+- **Nguyen:** `cs6140_s01_nguyen_take1.mp4` · play from 0:04 · stop at 0:36
 
 | Time | Speaker | Line | Seconds |
 |---|---|---|---:|
@@ -55,7 +54,7 @@ Each clip has a clap time. The clap is how Nguyen lines your clip up with the vi
 
 ## Scene 2: Data analysis: ratings, counts, price (0:34.1 - 0:55.0)
 
-- **Yanglin:** `cs6140_s02_yanglin_take1.mp4` · play from 0:28 · clap at **0:32** · stop at 0:56
+- **Yanglin:** `cs6140_s02_yanglin_take1.mp4` · play from 0:30 · stop at 0:56
 
 | Time | Speaker | Line | Seconds |
 |---|---|---|---:|
@@ -65,7 +64,7 @@ Each clip has a clap time. The clap is how Nguyen lines your clip up with the vi
 
 ## Scene 3: Data analysis: labels and classes (0:55.0 - 1:12.1)
 
-- **Yanglin:** `cs6140_s03_yanglin_take1.mp4` · play from 0:48 · clap at **0:52** · stop at 1:14
+- **Yanglin:** `cs6140_s03_yanglin_take1.mp4` · play from 0:50 · stop at 1:14
 
 | Time | Speaker | Line | Seconds |
 |---|---|---|---:|
@@ -75,7 +74,7 @@ Each clip has a clap time. The clap is how Nguyen lines your clip up with the vi
 
 ## Scene 4: Data processing: labels, leakage, split (1:12.1 - 1:37.6)
 
-- **Rui:** `cs6140_s04_rui_take1.mp4` · play from 1:06 · clap at **1:10** · stop at 1:39
+- **Rui:** `cs6140_s04_rui_take1.mp4` · play from 1:08 · stop at 1:39
 
 | Time | Speaker | Line | Seconds |
 |---|---|---|---:|
@@ -87,7 +86,7 @@ Each clip has a clap time. The clap is how Nguyen lines your clip up with the vi
 
 ## Scene 5: Data processing: Task B filter (1:37.6 - 1:58.0)
 
-- **Nguyen:** `cs6140_s05_nguyen_take1.mp4` · play from 1:31 · clap at **1:35** · stop at 1:59
+- **Nguyen:** `cs6140_s05_nguyen_take1.mp4` · play from 1:33 · stop at 1:59
 
 | Time | Speaker | Line | Seconds |
 |---|---|---|---:|
@@ -97,7 +96,7 @@ Each clip has a clap time. The clap is how Nguyen lines your clip up with the vi
 
 ## Scene 6: Data processing: Task C, answering the feedback (1:58.0 - 2:23.2)
 
-- **Nguyen:** `cs6140_s06_nguyen_take1.mp4` · play from 1:51 · clap at **1:55** · stop at 2:25
+- **Nguyen:** `cs6140_s06_nguyen_take1.mp4` · play from 1:53 · stop at 2:25
 
 | Time | Speaker | Line | Seconds |
 |---|---|---|---:|
@@ -108,7 +107,7 @@ Each clip has a clap time. The clap is how Nguyen lines your clip up with the vi
 
 ## Scene 7: Related work (2:23.2 - 2:46.0)
 
-- **Rui:** `cs6140_s07_rui_take1.mp4` · play from 2:17 · clap at **2:21** · stop at 2:47
+- **Rui:** `cs6140_s07_rui_take1.mp4` · play from 2:19 · stop at 2:47
 
 | Time | Speaker | Line | Seconds |
 |---|---|---|---:|
@@ -118,7 +117,7 @@ Each clip has a clap time. The clap is how Nguyen lines your clip up with the vi
 
 ## Scene 8: Methods with pros and cons (2:46.0 - 3:11.0)
 
-- **Yanglin:** `cs6140_s08_yanglin_take1.mp4` · play from 2:39 · clap at **2:43** · stop at 3:12
+- **Yanglin:** `cs6140_s08_yanglin_take1.mp4` · play from 2:41 · stop at 3:12
 
 | Time | Speaker | Line | Seconds |
 |---|---|---|---:|
@@ -129,7 +128,7 @@ Each clip has a clap time. The clap is how Nguyen lines your clip up with the vi
 
 ## Scene 9: Results: Task A (3:11.0 - 3:30.6)
 
-- **Yanglin:** `cs6140_s09_yanglin_take1.mp4` · play from 3:04 · clap at **3:08** · stop at 3:32
+- **Yanglin:** `cs6140_s09_yanglin_take1.mp4` · play from 3:06 · stop at 3:32
 
 | Time | Speaker | Line | Seconds |
 |---|---|---|---:|
@@ -138,7 +137,7 @@ Each clip has a clap time. The clap is how Nguyen lines your clip up with the vi
 
 ## Scene 10: Results: Tasks B and C (3:30.6 - 3:48.3)
 
-- **Nguyen:** `cs6140_s10_nguyen_take1.mp4` · play from 3:24 · clap at **3:28** · stop at 3:50
+- **Nguyen:** `cs6140_s10_nguyen_take1.mp4` · play from 3:26 · stop at 3:50
 
 | Time | Speaker | Line | Seconds |
 |---|---|---|---:|
@@ -148,7 +147,7 @@ Each clip has a clap time. The clap is how Nguyen lines your clip up with the vi
 
 ## Scene 11: Demo (3:48.3 - 4:14.8)
 
-- **Rui:** `cs6140_s11_rui_take1.mp4` · play from 3:42 · clap at **3:46** · stop at 4:16
+- **Rui:** `cs6140_s11_rui_take1.mp4` · play from 3:44 · stop at 4:16
 
 | Time | Speaker | Line | Seconds |
 |---|---|---|---:|
@@ -161,9 +160,9 @@ Each clip has a clap time. The clap is how Nguyen lines your clip up with the vi
 
 ## Scene 12: What we learned + AI disclosure (4:14.8 - 4:45.3)
 
-- **Rui:** `cs6140_s12_rui_take1.mp4` · play from 4:08 · clap at **4:12** · stop at 4:25
-- **Yanglin:** `cs6140_s12_yanglin_take1.mp4` · play from 4:17 · clap at **4:21** · stop at 4:47
-- **Nguyen:** `cs6140_s12_nguyen_take1.mp4` · play from 4:25 · clap at **4:29** · stop at 4:40
+- **Rui:** `cs6140_s12_rui_take1.mp4` · play from 4:10 · stop at 4:25
+- **Yanglin:** `cs6140_s12_yanglin_take1.mp4` · play from 4:19 · stop at 4:47
+- **Nguyen:** `cs6140_s12_nguyen_take1.mp4` · play from 4:27 · stop at 4:40
 
 | Time | Speaker | Line | Seconds |
 |---|---|---|---:|
@@ -174,7 +173,7 @@ Each clip has a clap time. The clap is how Nguyen lines your clip up with the vi
 
 ## Scene 13: Try it yourself (4:45.3 - 4:51.5)
 
-- **Yanglin:** `cs6140_s13_yanglin_take1.mp4` · play from 4:39 · clap at **4:43** · stop at 4:53
+- **Yanglin:** `cs6140_s13_yanglin_take1.mp4` · play from 4:41 · stop at 4:53
 
 | Time | Speaker | Line | Seconds |
 |---|---|---|---:|
@@ -183,7 +182,7 @@ Each clip has a clap time. The clap is how Nguyen lines your clip up with the vi
 
 ## Scene 14: Sources and thanks (4:51.5 - 5:00.0)
 
-- **Rui:** `cs6140_s14_rui_take1.mp4` · play from 4:46 · clap at **4:50** · stop at 5:00
+- **Rui:** `cs6140_s14_rui_take1.mp4` · play from 4:48 · stop at 5:00
 
 | Time | Speaker | Line | Seconds |
 |---|---|---|---:|
@@ -191,14 +190,14 @@ Each clip has a clap time. The clap is how Nguyen lines your clip up with the vi
 
 ## Nguyen Ha: your 6 clips
 
-| File name | Scene | Play from | Clap at | Stop at | Your lines |
-|---|---|---|---|---|---|
-| `cs6140_s00_nguyen_take1.mp4` | 0 | 0:00 | **0:09** | 0:10 | 1 (0:00.5 - 0:08.0) |
-| `cs6140_s01_nguyen_take1.mp4` | 1 | 0:02 | **0:06** | 0:36 | 6 (0:08.5 - 0:33.6) |
-| `cs6140_s05_nguyen_take1.mp4` | 5 | 1:31 | **1:35** | 1:59 | 3 (1:37.6 - 1:57.5) |
-| `cs6140_s06_nguyen_take1.mp4` | 6 | 1:51 | **1:55** | 2:25 | 4 (1:58.0 - 2:22.6) |
-| `cs6140_s10_nguyen_take1.mp4` | 10 | 3:24 | **3:28** | 3:50 | 3 (3:30.6 - 3:47.7) |
-| `cs6140_s12_nguyen_take1.mp4` | 12 | 4:25 | **4:29** | 4:40 | 1 (4:31.5 - 4:37.9) |
+| File name | Scene | Play from | Stop at | Your lines |
+|---|---|---|---|---|
+| `cs6140_s00_nguyen_take1.mp4` | 0 | 0:00 | 0:10 | 1 (0:00.5 - 0:08.0) |
+| `cs6140_s01_nguyen_take1.mp4` | 1 | 0:04 | 0:36 | 6 (0:08.5 - 0:33.6) |
+| `cs6140_s05_nguyen_take1.mp4` | 5 | 1:33 | 1:59 | 3 (1:37.6 - 1:57.5) |
+| `cs6140_s06_nguyen_take1.mp4` | 6 | 1:53 | 2:25 | 4 (1:58.0 - 2:22.6) |
+| `cs6140_s10_nguyen_take1.mp4` | 10 | 3:26 | 3:50 | 3 (3:30.6 - 3:47.7) |
+| `cs6140_s12_nguyen_take1.mp4` | 12 | 4:27 | 4:40 | 1 (4:31.5 - 4:37.9) |
 
 Your lines:
 
@@ -223,14 +222,14 @@ Your lines:
 
 ## Yanglin Hu: your 6 clips
 
-| File name | Scene | Play from | Clap at | Stop at | Your lines |
-|---|---|---|---|---|---|
-| `cs6140_s02_yanglin_take1.mp4` | 2 | 0:28 | **0:32** | 0:56 | 3 (0:34.1 - 0:54.5) |
-| `cs6140_s03_yanglin_take1.mp4` | 3 | 0:48 | **0:52** | 1:14 | 3 (0:55.0 - 1:11.5) |
-| `cs6140_s08_yanglin_take1.mp4` | 8 | 2:39 | **2:43** | 3:12 | 4 (2:46.0 - 3:10.5) |
-| `cs6140_s09_yanglin_take1.mp4` | 9 | 3:04 | **3:08** | 3:32 | 2 (3:11.0 - 3:29.9) |
-| `cs6140_s12_yanglin_take1.mp4` | 12 | 4:17 | **4:21** | 4:47 | 2 (4:23.0 - 4:44.7) |
-| `cs6140_s13_yanglin_take1.mp4` | 13 | 4:39 | **4:43** | 4:53 | 2 (4:45.3 - 4:51.1) |
+| File name | Scene | Play from | Stop at | Your lines |
+|---|---|---|---|---|
+| `cs6140_s02_yanglin_take1.mp4` | 2 | 0:30 | 0:56 | 3 (0:34.1 - 0:54.5) |
+| `cs6140_s03_yanglin_take1.mp4` | 3 | 0:50 | 1:14 | 3 (0:55.0 - 1:11.5) |
+| `cs6140_s08_yanglin_take1.mp4` | 8 | 2:41 | 3:12 | 4 (2:46.0 - 3:10.5) |
+| `cs6140_s09_yanglin_take1.mp4` | 9 | 3:06 | 3:32 | 2 (3:11.0 - 3:29.9) |
+| `cs6140_s12_yanglin_take1.mp4` | 12 | 4:19 | 4:47 | 2 (4:23.0 - 4:44.7) |
+| `cs6140_s13_yanglin_take1.mp4` | 13 | 4:41 | 4:53 | 2 (4:45.3 - 4:51.1) |
 
 Your lines:
 
@@ -253,13 +252,13 @@ Your lines:
 
 ## Rui Song: your 5 clips
 
-| File name | Scene | Play from | Clap at | Stop at | Your lines |
-|---|---|---|---|---|---|
-| `cs6140_s04_rui_take1.mp4` | 4 | 1:06 | **1:10** | 1:39 | 5 (1:12.1 - 1:37.0) |
-| `cs6140_s07_rui_take1.mp4` | 7 | 2:17 | **2:21** | 2:47 | 3 (2:23.2 - 2:45.3) |
-| `cs6140_s11_rui_take1.mp4` | 11 | 3:42 | **3:46** | 4:16 | 6 (3:48.3 - 4:14.2) |
-| `cs6140_s12_rui_take1.mp4` | 12 | 4:08 | **4:12** | 4:25 | 1 (4:14.8 - 4:22.7) |
-| `cs6140_s14_rui_take1.mp4` | 14 | 4:46 | **4:50** | 5:00 | 1 (4:52.3 - 4:54.2) |
+| File name | Scene | Play from | Stop at | Your lines |
+|---|---|---|---|---|
+| `cs6140_s04_rui_take1.mp4` | 4 | 1:08 | 1:39 | 5 (1:12.1 - 1:37.0) |
+| `cs6140_s07_rui_take1.mp4` | 7 | 2:19 | 2:47 | 3 (2:23.2 - 2:45.3) |
+| `cs6140_s11_rui_take1.mp4` | 11 | 3:44 | 4:16 | 6 (3:48.3 - 4:14.2) |
+| `cs6140_s12_rui_take1.mp4` | 12 | 4:10 | 4:25 | 1 (4:14.8 - 4:22.7) |
+| `cs6140_s14_rui_take1.mp4` | 14 | 4:48 | 5:00 | 1 (4:52.3 - 4:54.2) |
 
 Your lines:
 

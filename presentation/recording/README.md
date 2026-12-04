@@ -48,46 +48,32 @@ You record **one clip for each scene you speak in**: Nguyen 6 clips, Yanglin 6, 
 
 **Read naturally and clearly; do not rush.** Follow the captions, but small timing differences are fixed in editing. Nguyen lines up every clip, adjusts the pace slightly where needed, and re-times the slides to your voices if a scene runs long. Just try not to run far into the next speaker's caption.
 
-The table "your clips" at the end of [`script_3speakers.md`](script_3speakers.md) gives four things for each clip:
+The table "your clips" at the end of [`script_3speakers.md`](script_3speakers.md) gives three things for each clip:
 - the exact file name;
 - **Play from:** where to start the video;
-- **Clap at:** when to clap. The clap is how your clip gets lined up, so never skip it;
 - **Stop at:** when to stop recording.
 
 For each clip:
 1. Drag the video to **Play from** and pause it there.
 2. Start your recording, then press play on the video.
-3. Clap once when the clock reads **Clap at**.
-4. Read your lines in that scene when their captions appear. Stay quiet while someone else's caption is up.
-5. Stop recording at **Stop at**.
+3. **Say nothing until your first caption appears.** Then read your lines in that scene as their captions appear. Stay quiet while someone else's caption is up.
+4. Stop recording at **Stop at**.
 
-### What the clap is for
+### How your clip gets lined up (no clap needed)
 
-"Clap" means **one loud hand clap in front of your face, near the mic**.
+Everyone presses record at a slightly different moment, so Nguyen has to work out which second of your clip matches which second of the video. The script already says when each of your lines starts. A small program finds where you start speaking in your clip and matches those moments to your lines' start times. A clip with several lines gives several matching points, so the result is precise.
 
-Everyone presses record at a slightly different moment, so Nguyen cannot tell which second of your clip matches which second of the video. A clap makes a sharp spike in the audio that is easy to find. If your clap is at second 5.3 of your file and the clock showed 1:10 when you clapped, then second 5.3 of your clip lines up with 1:10 of the video, and so do all your lines after it. The clap always falls at a moment when you are not speaking, so it is cut out and nobody hears it.
-
-### How to clap right
-
-1. Watch the clock in the bottom-right corner of the video. **Clap the moment it changes to your Clap at time** (for example, as it turns to 1:10), not roughly around it.
-2. **Clap once, sharp and loud**, like the first clap of applause. No soft claps, no rubbing, no double claps.
-3. Clap **in front of your face**, with both hands in the camera frame and **close to the mic**.
-4. Stay silent for about a second before and after the clap. Do not talk while you clap.
-5. **If you clap at the wrong time or forget, do not fix it mid-clip.** Stop and record that clip again as the next take (`take2`).
-6. With AirPods or a headset mic, clap near the headset so the mic picks it up.
-
-**How Nguyen finds it:** a clap shows up in the audio as a very short, very loud spike, much louder than speech. A script looks for it where it should be: a few seconds into each clip. The video starts 4 seconds before the clap; for the cover clip it starts 9 seconds before, because the clap there comes after the line. Then two checks confirm it. Your hands should meet in the picture at that moment. Your first line should start about 2 seconds later, when its caption appears. A clap a few tenths of a second late is corrected from where your speech starts.
+**This only works if the first thing you say is your first line.** Before it, do not say "ok", count down, or talk to anyone. If you do, just record that clip again as the next take (`take2`).
 
 ### Worked example: Rui, scene 4
 
-The script lists this clip as `cs6140_s04_rui_take1.mp4`, with **Play from 1:06**, **Clap at 1:10** and **Stop at 1:39**.
+The script lists this clip as `cs6140_s04_rui_take1.mp4`, with **Play from 1:08** and **Stop at 1:39**.
 
-1. Rui drags `video_silent.mp4` to 1:06 and pauses it.
+1. Rui drags `video_silent.mp4` to 1:08 and pauses it.
 2. Rui starts the webcam recording, then presses play on the video.
-3. When the clock in the bottom-right corner of the video shows **1:10**, Rui claps once.
-4. From 1:12, Rui reads the five scene 4 lines as their captions appear.
-5. When the clock shows **1:39**, Rui stops recording.
-6. Rui renames the file to `cs6140_s04_rui_take1.mp4` and uploads it to the Drive folder.
+3. Rui stays silent until the first scene 4 caption appears at 1:12, then reads the five scene 4 lines as their captions appear.
+4. When the clock in the bottom-right corner shows **1:39**, Rui stops recording.
+5. Rui renames the file to `cs6140_s04_rui_take1.mp4` and uploads it to the Drive folder.
 
 ## File names
 
