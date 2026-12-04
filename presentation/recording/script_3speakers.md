@@ -21,7 +21,7 @@ Nguyen lines each clip up with the video from where your speech starts, so **say
 4. Start the webcam recording (Photo Booth, the Windows Camera app or QuickTime, landscape, 1080p if you can). Then press play on the video.
 5. Stay silent until your first caption appears, then read your lines in that scene as their captions appear. Stay quiet and still while someone else's caption is up.
 6. Stop the recording when the clock reads the **Stop at** time. Do not pause or skip the video while recording, and do not trim the file.
-7. Name the file exactly as listed (raise `take1` to `take2` if you redo it; keep `.mov` if your recorder makes .mov files; the highest take is the one used unless you tell Nguyen otherwise) and upload it to the team Drive folder: https://drive.google.com/drive/folders/1rjWafH6ZXWVqkqgwRSKa4OeJRzjt7NgH
+7. Name the file exactly as listed (raise `take1` to `take2` if you redo it; keep `.mov` if your recorder makes .mov files; the highest take is the one used unless you tell Nguyen otherwise) and upload it to the folder with your name (Nguyen: `John`, Yanglin: `Elliot`, Rui: `Snow`) in the team Drive folder: https://drive.google.com/drive/folders/1rjWafH6ZXWVqkqgwRSKa4OeJRzjt7NgH?usp=sharing
 
 ## Who reads what
 

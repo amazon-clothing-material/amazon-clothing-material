@@ -8,7 +8,9 @@ The course asks for a video where we can be seen. Each of us records our own web
 | [`script_3speakers.md`](script_3speakers.md) | Who reads which line and when, a list of your own lines, and the step-by-step recording instructions. |
 | [`framing.png`](framing.png) | Where your face should sit in the camera frame. |
 
-**Upload your clips to the team Drive folder:** https://drive.google.com/drive/folders/1rjWafH6ZXWVqkqgwRSKa4OeJRzjt7NgH (file names and steps are below).
+**Upload your clips to the team Drive folder:** https://drive.google.com/drive/folders/1rjWafH6ZXWVqkqgwRSKa4OeJRzjt7NgH?usp=sharing
+
+Put them in the folder with your name (Nguyen: `John`, Yanglin: `Elliot`, Rui: `Snow`). File names and steps are below.
 
 ## Before you record: set up the camera
 
@@ -35,7 +37,7 @@ The course asks for a video where we can be seen. Each of us records our own web
 
 ## Quick test (1 minute)
 
-1. Record 10 seconds saying your name and the first line of your script. Name it `cs6140_test_<name>.mp4`; upload it to the Drive folder only if you want Nguyen to check your framing.
+1. Record 10 seconds saying your name and the first line of your script. Name it `cs6140_test_<name>.mp4`; upload it to your Drive folder only if you want Nguyen to check your framing.
 2. Play it back and check three things:
    - you can hear yourself clearly;
    - your face is centered, as in `framing.png`;
@@ -73,7 +75,7 @@ The script lists this clip as `cs6140_s04_rui_take1.mp4`, with **Play from 1:08*
 2. Rui starts the webcam recording, then presses play on the video.
 3. Rui stays silent until the first scene 4 caption appears at 1:12, then reads the five scene 4 lines as their captions appear.
 4. When the clock in the bottom-right corner shows **1:39**, Rui stops recording.
-5. Rui renames the file to `cs6140_s04_rui_take1.mp4` and uploads it to the Drive folder.
+5. Rui renames the file to `cs6140_s04_rui_take1.mp4` and uploads it to the `Snow` folder in the team Drive.
 
 ## File names
 
@@ -89,7 +91,7 @@ Every clip is named `cs6140_s<scene>_<name>_take<N>.<ext>`. The scene number has
 - **Retakes:** if you record a scene again, raise the take number and never reuse an old name. The highest take is the one we use, unless you tell Nguyen otherwise.
 - **Format:** lowercase, underscores, no spaces. Keep the extension your recorder gives (`.mp4` or `.mov`), and do not convert or trim the file.
 
-### The full list: what the Drive folder should hold at the end
+### The full list: what the three Drive folders should hold at the end
 
 17 files, one per scene per speaker. Scene 12 has three files, because all three of us speak in it and each records only their own part.
 
@@ -124,8 +126,9 @@ cs6140_s04_rui_take2.mp4   (second try, this one is used)
 
 ## Where to upload
 
-Upload every clip to the team Drive folder: **https://drive.google.com/drive/folders/1rjWafH6ZXWVqkqgwRSKa4OeJRzjt7NgH**
+Upload every clip to the team Drive folder: **https://drive.google.com/drive/folders/1rjWafH6ZXWVqkqgwRSKa4OeJRzjt7NgH?usp=sharing**
 
-- Put the files straight in the folder; no subfolders are needed, because the names already sort by scene.
+- It already holds one folder per person. Put your clips in your own: Nguyen in `John`, Yanglin in `Elliot`, Rui in `Snow`.
+- Do not make more subfolders; the file names already sort by scene.
 - Do not commit recordings to this repo.
 - Post in the group chat when your clips are up.
