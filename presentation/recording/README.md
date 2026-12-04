@@ -76,7 +76,7 @@ Everyone presses record at a slightly different moment, so Nguyen cannot tell wh
 5. **If you clap at the wrong time or forget, do not fix it mid-clip.** Stop and record that clip again as the next take (`take2`).
 6. With AirPods or a headset mic, clap near the headset so the mic picks it up.
 
-**How Nguyen finds it:** a clap shows up in the audio as a very short, very loud spike, much louder than speech. A script looks for it about 4 to 6 seconds into each clip, which is where it should be, because you start the video 4 seconds before the clap. Then two checks confirm it. Your hands should meet in the picture at that moment. Your first line should start about 2 seconds later, when its caption appears. A clap a few tenths of a second late is corrected from where your speech starts.
+**How Nguyen finds it:** a clap shows up in the audio as a very short, very loud spike, much louder than speech. A script looks for it where it should be: a few seconds into each clip. The video starts 4 seconds before the clap; for the cover clip it starts 9 seconds before, because the clap there comes after the line. Then two checks confirm it. Your hands should meet in the picture at that moment. Your first line should start about 2 seconds later, when its caption appears. A clap a few tenths of a second late is corrected from where your speech starts.
 
 ### Worked example: Rui, scene 4
 
