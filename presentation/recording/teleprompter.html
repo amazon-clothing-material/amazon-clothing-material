@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Teleprompter CS6140</title>
+<style>
+:root{--k:1}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b0c;color:#eee;font-family:'Segoe UI',system-ui,sans-serif;height:100vh;overflow:hidden;user-select:none}
+#top{display:flex;justify-content:space-between;align-items:center;padding:10px 24px;font-size:18px;color:#999}
+#clock{font:600 30px Consolas,monospace;color:#fff}
+#who{font-size:calc(22px*var(--k));font-weight:600;padding:6px 48px 0;min-height:1.6em}
+#cur{font-size:calc(54px*var(--k));line-height:1.3;padding:4px 48px;max-width:1500px;margin:0 auto;font-weight:600;min-height:3.2em}
+#cur span{color:#777}#cur span.on{color:#ffd54a}
+#cur.other span,#cur.other span.on{color:#5a5a5a}
+#bar{height:6px;background:#222;margin:8px 48px}#bar i{display:block;height:100%;width:0;background:#e53935}
+#cue{font-size:calc(30px*var(--k));padding:12px 48px;color:#4fc3f7;min-height:1.6em;font-weight:600}
+#cue.go{color:#ff5252;font-size:calc(44px*var(--k))}
+#next{font-size:calc(30px*var(--k));padding:4px 48px;color:#666;max-width:1500px;margin:0 auto}
+#next b{color:#888}#next.mine{color:#bbb}
+#v{position:fixed;right:16px;bottom:16px;width:384px;border:1px solid #333}
+#v.hide{opacity:0;pointer-events:none}
+#help{position:fixed;left:24px;bottom:12px;font-size:14px;color:#666;line-height:1.6}
+#pause{position:fixed;inset:auto 0 45% 0;text-align:center;font-size:40px;color:#ff5252;font-weight:700;display:none}
+select{background:#222;color:#ddd;border:1px solid #444;font-size:15px;padding:3px}
+</style></head><body>
+<div id="top"><span>You are <select id="me"><option>Nguyen Ha</option><option>Yanglin Hu</option><option>Rui Song</option></select>
+ &nbsp; Jump to scene <select id="sc"></select></span><span id="scene"></span><span id="clock">0:00 / 5:00</span></div>
+<div id="who"></div><div id="cur"></div><div id="bar"><i></i></div><div id="cue"></div><div id="next"></div>
+<div id="pause">PAUSED (Space to play)</div>
+<video id="v" src="video_silent.mp4" muted playsinline preload="auto"></video>
+<div id="help">Space play/pause · ←/→ back/forward 5 s · ↑/↓ your previous/next line · Home back to 0:00 · F full screen · V show/hide video · +/− text size<br>
+Start your camera recording first, then press Space. One scene: pick it in "Jump to scene" first. Whole video: start at 0:00 and do not stop until 5:00.</div>
+<script>
+const S=(()=>{try{localStorage.x=1;return localStorage}catch(e){return {}}})();
+const L=[{"t": "Our project reads Amazon clothing listings to predict the material, the star rating, and how buyers feel about the fabric.", "a": 0.5, "b": 7.975, "who": "Nguyen Ha", "n": 0, "title": "Cover"}, {"t": "Try filtering Amazon for a wool-free sweater.", "a": 8.467, "b": 11.417, "who": "Nguyen Ha", "n": 1, "title": "Intro: why it matters"}, {"t": "No reliable filter exists, because material hides in free text like \"90% polyester, 10% spandex\", and only 36.4 percent of our listings state it.", "a": 11.581, "b": 23.306, "who": "Nguyen Ha", "n": 1, "title": "Intro: why it matters"}, {"t": "So we ask three questions.", "a": 23.47, "b": 25.395, "who": "Nguyen Ha", "n": 1, "title": "Intro: why it matters"}, {"t": "Can listing text reveal the material?", "a": 25.559, "b": 28.034, "who": "Nguyen Ha", "n": 1, "title": "Intro: why it matters"}, {"t": "Can listing fields predict star ratings?", "a": 28.198, "b": 30.798, "who": "Nguyen Ha", "n": 1, "title": "Intro: why it matters"}, {"t": "And are star ratings even the right target?", "a": 30.962, "b": 33.637, "who": "Nguyen Ha", "n": 1, "title": "Intro: why it matters"}, {"t": "Our sample is 249,762 listings.", "a": 34.128, "b": 39.278, "who": "Yanglin Hu", "n": 2, "title": "Data analysis: ratings, counts, price"}, {"t": "Ratings crowd the top, the J-shape typical of online reviews, so a 4.08 mean says little.", "a": 39.442, "b": 45.992, "who": "Yanglin Hu", "n": 2, "title": "Data analysis: ratings, counts, price"}, {"t": "Prices are missing for four in five listings, and not at random: unpriced products rate slightly lower, so we keep a has-price flag.", "a": 46.156, "b": 54.506, "who": "Yanglin Hu", "n": 2, "title": "Data analysis: ratings, counts, price"}, {"t": "Labels are the next problem.", "a": 54.998, "b": 56.998, "who": "Yanglin Hu", "n": 3, "title": "Data analysis: labels and classes"}, {"t": "Coverage swings from 18 percent in the unknown department to 55 percent for baby boys.", "a": 57.162, "b": 63.437, "who": "Yanglin Hu", "n": 3, "title": "Data analysis: labels and classes"}, {"t": "Cotton and polyester dominate, so guessing them would look good; we score macro-F1, which weighs every material equally.", "a": 63.601, "b": 71.476, "who": "Yanglin Hu", "n": 3, "title": "Data analysis: labels and classes"}, {"t": "Picture a sweater listing that says 90 percent wool, 10 percent acrylic.", "a": 72.077, "b": 76.852, "who": "Rui Song", "n": 4, "title": "Data processing: labels, leakage, split"}, {"t": "We label it by the biggest share: wool.", "a": 77.016, "b": 79.716, "who": "Rui Song", "n": 4, "title": "Data processing: labels, leakage, split"}, {"t": "The trap: any trace of that text left in the input lets the model read the answer key.", "a": 79.88, "b": 85.53, "who": "Rui Song", "n": 4, "title": "Data processing: labels, leakage, split"}, {"t": "Our first cleaning missed a stray percent sign in about one listing in seven, scores jumped, so now we blank the whole clause.", "a": 85.694, "b": 93.144, "who": "Rui Song", "n": 4, "title": "Data processing: labels, leakage, split"}, {"t": "Hashing the ID keeps a product out of both train and test.", "a": 93.308, "b": 97.033, "who": "Rui Song", "n": 4, "title": "Data processing: labels, leakage, split"}, {"t": "Task B needs one more filter.", "a": 97.634, "b": 99.734, "who": "Nguyen Ha", "n": 5, "title": "Data processing: Task B filter"}, {"t": "Products with fewer than five ratings, 30.7 percent of the sample, have noisy averages: standard deviation 1.10 at five or fewer ratings, versus 0.34 at fifty or more.", "a": 99.898, "b": 113.423, "who": "Nguyen Ha", "n": 5, "title": "Data processing: Task B filter"}, {"t": "So we drop them and weight the rest by the log of their rating count.", "a": 113.587, "b": 117.462, "who": "Nguyen Ha", "n": 5, "title": "Data processing: Task B filter"}, {"t": "Our instructor warned that a star rating bundles everything about a purchase.", "a": 117.954, "b": 122.679, "who": "Nguyen Ha", "n": 6, "title": "Data processing: Task C, answering the feedback"}, {"t": "A review saying it arrived late and runs big says nothing about fabric, while \"itchy and scratchy\" does.", "a": 122.843, "b": 129.343, "who": "Nguyen Ha", "n": 6, "title": "Data processing: Task C, answering the feedback"}, {"t": "So we keep sentences that mention the material, score them with a small word list that flips after \"not\", and take each product's share of positive ones.", "a": 129.507, "b": 138.657, "who": "Nguyen Ha", "n": 6, "title": "Data processing: Task C, answering the feedback"}, {"t": "The two measures agree only weakly, supporting the instructor.", "a": 138.821, "b": 142.571, "who": "Nguyen Ha", "n": 6, "title": "Data processing: Task C, answering the feedback"}, {"t": "OpenTag and MAVE solve an easier problem: the answer is written in the listing, so the job is to point at it.", "a": 143.172, "b": 150.547, "who": "Rui Song", "n": 7, "title": "Related work"}, {"t": "We use that answer only to make free labels, then delete it, leaving hints like the product type: a harder task.", "a": 150.711, "b": 157.736, "who": "Rui Song", "n": 7, "title": "Related work"}, {"t": "And one published comparison found pretrained models did not significantly beat a linear baseline, so we test that.", "a": 157.9, "b": 165.35, "who": "Rui Song", "n": 7, "title": "Related work"}, {"t": "Logistic regression gives probabilities but is the weakest.", "a": 165.951, "b": 169.751, "who": "Yanglin Hu", "n": 8, "title": "Methods with pros and cons"}, {"t": "TF-IDF suits short, formulaic listings, where words like leather or denim give the material away, and the SVM focuses on borderline cases.", "a": 169.915, "b": 180.09, "who": "Yanglin Hu", "n": 8, "title": "Methods with pros and cons"}, {"t": "DistilBERT adds context, at the price of a GPU.", "a": 180.254, "b": 183.754, "who": "Yanglin Hu", "n": 8, "title": "Methods with pros and cons"}, {"t": "For ratings, shallow boosted trees avoid chasing noisy averages, which a full-depth forest may chase.", "a": 183.918, "b": 190.493, "who": "Yanglin Hu", "n": 8, "title": "Methods with pros and cons"}, {"t": "DistilBERT wins, the SVM follows, and the paired interval of the gap excludes zero, so it is not luck.", "a": 190.985, "b": 197.86, "who": "Yanglin Hu", "n": 9, "title": "Results: Task A"}, {"t": "The biggest gains are on rare classes: spandex plus 0.137, metal plus 0.297, though metal has just 27 test listings, so that gain is shaky.", "a": 198.023, "b": 209.948, "who": "Yanglin Hu", "n": 9, "title": "Results: Task A"}, {"t": "XGBoost beats the mean on star ratings, and the paired interval says the gain is real.", "a": 210.55, "b": 216.15, "who": "Nguyen Ha", "n": 10, "title": "Results: Tasks B and C"}, {"t": "For fabric sentiment it does not, since that interval includes zero.", "a": 216.314, "b": 220.639, "who": "Nguyen Ha", "n": 10, "title": "Results: Tasks B and C"}, {"t": "So listing details carry something about overall satisfaction, but little about fabric sentiment, in our test.", "a": 220.802, "b": 227.727, "who": "Nguyen Ha", "n": 10, "title": "Results: Tasks B and C"}, {"t": "Here is the working app.", "a": 228.329, "b": 230.079, "who": "Rui Song", "n": 11, "title": "Demo"}, {"t": "Paste any listing, like this real maxi skirt from the test set, and click Predict material.", "a": 230.243, "b": 235.993, "who": "Rui Song", "n": 11, "title": "Demo"}, {"t": "The app strips the composition line first, so it guesses from words alone.", "a": 236.157, "b": 240.707, "who": "Rui Song", "n": 11, "title": "Demo"}, {"t": "It ranks three candidates: rayon at 91 percent, polyester 7, cotton 1.", "a": 240.87, "b": 246.645, "who": "Rui Song", "n": 11, "title": "Demo"}, {"t": "The listing's own line says rayon, so it got this one right.", "a": 246.809, "b": 250.609, "who": "Rui Song", "n": 11, "title": "Demo"}, {"t": "Its probabilities are calibrated, not raw scores.", "a": 250.773, "b": 254.223, "who": "Rui Song", "n": 11, "title": "Demo"}, {"t": "Lesson one: leakage flatters you; stray percent signs let the model read part of the label, and scores fell once we cleaned harder.", "a": 254.824, "b": 262.749, "who": "Rui Song", "n": 12, "title": "What we learned + AI disclosure"}, {"t": "Second, most DistilBERT misses are listings that never state the fiber, likely because cotton and polyester tees read alike.", "a": 263.023, "b": 271.273, "who": "Yanglin Hu", "n": 12, "title": "What we learned + AI disclosure"}, {"t": "Third, a star rating mixes shipping and fit, so listing fields did not predict fabric sentiment.", "a": 271.546, "b": 277.871, "who": "Nguyen Ha", "n": 12, "title": "What we learned + AI disclosure"}, {"t": "AI disclosure: Claude Code and Codex helped write code and text.", "a": 278.035, "b": 284.735, "who": "Yanglin Hu", "n": 12, "title": "What we learned + AI disclosure"}, {"t": "Want to try it?", "a": 285.336, "b": 286.861, "who": "Yanglin Hu", "n": 13, "title": "Try it yourself"}, {"t": "Scan the code on screen to open the app and test your own listings.", "a": 287.025, "b": 291.05, "who": "Yanglin Hu", "n": 13, "title": "Try it yourself"}, {"t": "Thank you for your attention.", "a": 292.3, "b": 294.2, "who": "Rui Song", "n": 14, "title": "Sources and thanks"}], v=document.getElementById('v'), $=id=>document.getElementById(id);
+const first=w=>w.split(' ')[0], mss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+let me=S.me||'Nguyen Ha', k=+(S.k||1), lastI=-2;
+$('me').value=me; $('me').onchange=e=>{me=S.me=e.target.value;lastI=-2;$('me').blur()};
+document.documentElement.style.setProperty('--k',k);
+const scenes=L.filter((x,j)=>j===0||L[j-1].n!==x.n);  // first line of each scene
+$('sc').innerHTML=scenes.map(x=>`<option value="${Math.max(0,Math.floor(x.a)-4)}">${x.n}: ${x.title} (${mss(Math.max(0,Math.floor(x.a)-4))})</option>`).join('');
+$('sc').onchange=e=>{v.currentTime=+e.target.value;$('sc').blur()};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function frame(){
+  const t=v.currentTime; let i=-1;
+  for(let j=0;j<L.length;j++) if(L[j].a<=t) i=j;
+  const x=L[i], nx=L[i+1];
+  if(i!==lastI){
+    lastI=i;
+    $('cur').className=x&&x.who!==me?'other':'';
+    $('cur').innerHTML=x?x.t.split(' ').map(w=>`<span>${esc(w)}</span>`).join(' '):'Ready. Press Space to play.';
+    $('who').textContent=x?(x.who===me?'YOUR LINE':first(x.who)+' is speaking, stay quiet'):'';
+    $('who').style.color=x&&x.who===me?'#ffd54a':'#777';
+    $('next').className=nx&&nx.who===me?'mine':'';
+    $('next').innerHTML=nx?`<b>Next (${first(nx.who)}):</b> ${esc(nx.t)}`:'';
+  }
+  if(x){  // fill the words at the pace of the original line, so you can see if you run ahead or behind
+    const p=Math.min(1,(t-x.a)/(x.b-x.a)), sp=$('cur').children, n=Math.ceil(p*sp.length);
+    for(let j=0;j<sp.length;j++) sp[j].classList.toggle('on',j<n);
+    const end=nx?nx.a:300; $('bar').firstChild.style.width=(100*Math.min(1,(t-x.a)/(end-x.a)))+'%';
+  }
+  const m=L.findIndex((y,j)=>j>i&&y.who===me), dt=m<0?0:L[m].a-t;
+  const cue=$('cue');
+  if(m>=0&&(!x||x.who!==me)&&dt<=10){cue.className=dt<=3?'go':'';cue.textContent=dt<=3?'Your turn: '+Math.ceil(dt):'Your turn in '+Math.ceil(dt)+' s'}
+  else{cue.className='';cue.textContent=t>=v.duration-0.05?'End of 5:00. Stop recording.':''}
+  $('clock').textContent=mss(t)+' / '+mss(v.duration||300);
+  $('scene').textContent=x?`Scene ${x.n}: ${x.title}`:'';
+  $('pause').style.display=v.paused&&t>0&&!v.ended?'block':'none';
+  requestAnimationFrame(frame);
+}
+function seekTo(t){v.currentTime=Math.max(0,Math.min(v.duration||300,t))}
+document.onkeydown=e=>{
+  if(e.target.tagName==='SELECT'){if(e.code!=='Space'&&e.key!=='Escape')return;e.target.blur()}  // a clicked menu must not swallow Space
+  const mine=L.filter(y=>y.who===me), t=v.currentTime;
+  if(e.code==='Space'){e.preventDefault();v.paused?v.play():v.pause()}
+  else if(e.key==='ArrowLeft')seekTo(t-5);
+  else if(e.key==='ArrowRight')seekTo(t+5);
+  else if(e.key==='ArrowDown'){const y=mine.find(y=>y.a-3>t+0.1);if(y)seekTo(y.a-3)}
+  else if(e.key==='ArrowUp'){const y=[...mine].reverse().find(y=>y.a-3<t-1);seekTo(y?y.a-3:0)}
+  else if(e.key==='Home')seekTo(0);
+  else if(e.key==='f'||e.key==='F')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+  else if(e.key==='v'||e.key==='V')v.classList.toggle('hide');
+  else if(e.key==='+'||e.key==='='||e.key==='-'){k=Math.max(.6,Math.min(1.8,k+(e.key==='-'?-.1:.1)));S.k=k;document.documentElement.style.setProperty('--k',k)}
+};
+requestAnimationFrame(frame);
+</script></body></html>

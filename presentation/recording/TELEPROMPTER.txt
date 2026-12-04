@@ -1,0 +1,46 @@
+CS6140 teleprompter (Windows and Mac)
+=====================================
+
+It shows every line of the script at the moment its caption appears in video_silent.mp4,
+so you can read while looking at the camera. Video length: 5:00.
+
+Words used here: a "clip" is one webcam recording file; a "take" is one try (take1, take2, ...).
+
+1. Put these files from presentation/recording/ in one folder on your computer:
+   teleprompter.html, video_silent.mp4, and the launcher for your computer
+   ("Teleprompter (Windows).bat" or "Teleprompter (Mac).command").
+   The easiest way: on the repo page click Code > Download ZIP, extract it, and open
+   presentation/recording/. Or download the ready-made CS6140_Teleprompter.zip from the team Drive.
+2. Open the teleprompter:
+   - Windows: double-click "Teleprompter (Windows).bat". It opens in Microsoft Edge.
+     If Windows says "Windows protected your PC", click More info > Run anyway,
+     or just double-click teleprompter.html (Edge or Chrome).
+   - Mac: double-click "Teleprompter (Mac).command". It opens in Chrome, or your default browser.
+     If macOS blocks it, ignore that and double-click teleprompter.html instead
+     (Chrome or Safari both work, no permission needed).
+3. FIRST, in "You are" at the top left, pick your own name (it starts on Nguyen Ha).
+   - Your lines are yellow, and the words fill in at the original pace.
+   - When someone else speaks, the line is grey and it says "stay quiet".
+   - A countdown shows before your turn.
+4. Put the window at the top of your screen, right under the webcam.
+5. Check your mic: record 5 seconds of speech and play it back. You must hear yourself clearly.
+   Record with the Windows Camera app, or QuickTime / Photo Booth on a Mac, in a quiet room.
+6. Start your webcam recording FIRST, then press Space. Say nothing before your first line,
+   stay quiet while others speak, and do not pause or skip the video while you are recording.
+   - One clip per scene: "Jump to scene" lists each scene with its start time (the same as
+     "Play from" in script_3speakers.md). Pick the scene, start recording, press Space, and stop
+     the recording after your last line in that scene (or at its "Stop at" time).
+     Use the file names in script_3speakers.md, for example cs6140_s04_rui_take1.mp4.
+   - Or the whole video in one take: pick scene 0 (0:00) and do not stop until 5:00.
+     Name it cs6140_full_<name>_take1.mp4, for example cs6140_full_yanglin_take1.mp4.
+   - Keep the ending your recorder gives: .mov from a Mac is fine (cs6140_s04_rui_take1.mov).
+   - Redo: record again and raise the number (take2). The highest take is the one used,
+     unless you tell Nguyen otherwise. Never reuse an old name.
+   - Read naturally; small timing differences are fixed in editing.
+
+Keys: Space play/pause | Left/Right back/forward 5 s | Up/Down your previous/next line |
+      Home back to 0:00 | F full screen | V show/hide the small video | +/- text size
+
+7. Upload your clips to the team Drive, into the folder with your name (Yanglin: Elliot, Rui: Snow):
+   https://drive.google.com/drive/folders/1rjWafH6ZXWVqkqgwRSKa4OeJRzjt7NgH?usp=sharing
+   Then tell Nguyen in the group chat that your clips are up.

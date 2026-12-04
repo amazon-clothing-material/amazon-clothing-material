@@ -7,6 +7,7 @@ The course asks for a video where we can be seen. Each of us records our own web
 | [`video_silent.mp4`](video_silent.mp4) | The 5:00 video to watch while you record. It shows the sentence to read, the speaker's name under the circle, and a clock. |
 | [`script_3speakers.md`](script_3speakers.md) | Who reads which line and when, a list of your own lines, and the step-by-step recording instructions. |
 | [`framing.png`](framing.png) | Where your face should sit in the camera frame. |
+| [`teleprompter.html`](teleprompter.html) | Optional teleprompter for Windows and Mac: shows your lines in time with the video, with a countdown before your turn. How to open and use it: [`TELEPROMPTER.txt`](TELEPROMPTER.txt). |
 
 **Upload your clips to the team Drive folder:** https://drive.google.com/drive/folders/1rjWafH6ZXWVqkqgwRSKa4OeJRzjt7NgH?usp=sharing
 
@@ -60,6 +61,12 @@ For each clip:
 2. Start your recording, then press play on the video.
 3. **Say nothing until your first caption appears.** Then read your lines in that scene as their captions appear. Stay quiet while someone else's caption is up.
 4. Stop recording at **Stop at**.
+
+### Optional: the teleprompter, and one take for the whole video
+
+Instead of reading the captions in `video_silent.mp4`, you can use the teleprompter. It plays the same video and shows your lines larger, in yellow, with a countdown before each of your turns. Its "Jump to scene" menu uses the same **Play from** times. The steps are in [`TELEPROMPTER.txt`](TELEPROMPTER.txt).
+
+With the teleprompter you can also record the whole 5:00 in one take instead of one clip per scene: start at 0:00, do not stop until 5:00, and name the file `cs6140_full_<name>_take1.mp4` (for example `cs6140_full_rui_take1.mp4`).
 
 ### How your clip gets lined up (no clap needed)
 
