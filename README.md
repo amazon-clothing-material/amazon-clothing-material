@@ -8,7 +8,7 @@
 
 **Submission:** 📄 [Final report (PDF)](cs6140%20submission/CS6140%20Final%20Report_Nguyen%20Ha_Yanglin%20Hu_Rui%20Song.pdf) · 🎬 [Presentation video](cs6140%20submission/CS6140_final_presentation_1080p60.mp4)
 
-A final project for CS6140 Machine Learning (Fall 2026, Northeastern University — Silicon Valley Campus, Prof. Mohammadhossein Toutiaee), built by a team of three graduate students.
+A final project for CS6140 Machine Learning (Fall 2026, Northeastern University — Silicon Valley Campus, Prof. Mohammad Toutiaee), built by a team of three graduate students.
 
 Clothing material drives comfort and durability, yet on Amazon it is buried in free-text bullets instead of a searchable field. We ask three questions about the same listings:
 
