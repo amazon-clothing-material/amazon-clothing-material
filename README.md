@@ -4,7 +4,9 @@
 
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Course project](https://img.shields.io/badge/CS6140-course%20project-lightgrey)
-![Status](https://img.shields.io/badge/status-final%20report%20in%20review-yellow)
+![Status](https://img.shields.io/badge/status-submitted-brightgreen)
+
+**Submission:** 📄 [Final report (PDF)](cs6140%20submission/CS6140%20Final%20Report_Nguyen%20Ha_Yanglin%20Hu_Rui%20Song.pdf) · 🎬 [Presentation video](cs6140%20submission/CS6140_final_presentation_1080p60.mp4)
 
 A final project for CS6140 Machine Learning (Fall 2026, Northeastern University — Silicon Valley Campus, Prof. Mohammadhossein Toutiaee), built by a team of three graduate students.
 
@@ -67,7 +69,7 @@ Listing fields say something about the overall rating but little about how the f
 Requires Python 3.12 or later.
 
 ```bash
-git clone https://github.com/johnha912/amazon-clothing-material.git
+git clone https://github.com/amazon-clothing-material/amazon-clothing-material.git
 cd amazon-clothing-material
 pip install -r requirements.txt
 mkdir -p data
@@ -107,21 +109,22 @@ Without `data/sample.parquet`, the scripts fall back to a 10k pilot file `data/m
 │                      # ci_from_predictions, task_c_charts, taskc_sst2_agreement
 ├── docs/              # feature plan, model notes, code style, method sources
 ├── app/               # Streamlit demo
+├── cs6140 submission/ # submitted final report (PDF) and presentation video
 ├── report/            # sections/, assets/, build.py (PDF build)
 ├── results/           # metric CSVs, run provenance, charts, error examples
 ├── src/               # sample builder, labels (the labeling rule), shared evaluation, test_*.py
 └── data/, models/     # local only, never committed
 ```
 
-DistilBERT weights and its Colab notebook are attached to the [`yanglin-distilbert-2026-11-02` release](https://github.com/johnha912/amazon-clothing-material/releases/tag/yanglin-distilbert-2026-11-02).
+DistilBERT weights and its Colab notebook are attached to the [`yanglin-distilbert-2026-11-02` release](https://github.com/amazon-clothing-material/amazon-clothing-material/releases/tag/yanglin-distilbert-2026-11-02).
 
 ## Status
 
-- ✅ Week 1 ([Issue #1](https://github.com/johnha912/amazon-clothing-material/issues/1)): 250k sample, pilot models, Related Work and Related Implementations drafted
-- ✅ Week 2 ([Issue #2](https://github.com/johnha912/amazon-clothing-material/issues/2)): TF-IDF and rating rerun on 250k done; DistilBERT 250k run done (2026-11-25); 250k demo done
-- ✅ Week 3 ([Issue #3](https://github.com/johnha912/amazon-clothing-material/issues/3)): Task C version 1 done, with the SST-2 agreement check
+- ✅ Week 1 ([Issue #1](https://github.com/amazon-clothing-material/amazon-clothing-material/issues/1)): 250k sample, pilot models, Related Work and Related Implementations drafted
+- ✅ Week 2 ([Issue #2](https://github.com/amazon-clothing-material/amazon-clothing-material/issues/2)): TF-IDF and rating rerun on 250k done; DistilBERT 250k run done (2026-11-25); 250k demo done
+- ✅ Week 3 ([Issue #3](https://github.com/amazon-clothing-material/amazon-clothing-material/issues/3)): Task C version 1 done, with the SST-2 agreement check
 - ✅ Week 4: final report (8-page body), calibrated SVM demo, bootstrap CIs, descriptive charts
-- 📝 Report (PDF, max 8 pages) and a 5 ± 1 minute recorded presentation with a demo, due **December 6, 2026, 11:55 PM EST**
+- ✅ Submitted: final report (PDF, 8-page body) and the recorded presentation with a demo, both in [`cs6140 submission/`](cs6140%20submission/)
 
 ## Team
 
